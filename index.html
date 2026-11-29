@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện đề Học kì 1 – Toán 10</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mute:#5c6878;--line:#dfe4ec;--brand:#1f5fbf;--brand-d:#174a96;--ok:#1a7f4b;--okbg:#e6f5ec;--bad:#b3261e;--badbg:#fdecea;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+h1{font-size:19px;margin:0;line-height:1.3}
+.sub{margin:0;font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:13px;background:#eef2f8;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);white-space:nowrap}
+.chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.ghost:hover{background:#eef4fd}
+.btn:disabled{opacity:.5;cursor:default}
+main{padding:18px 16px 120px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin:0 0 18px}
+.part h2{font-size:17px;margin:0 0 2px;color:var(--brand-d)}
+.part h2 small{font-weight:400;color:var(--mute)}
+.note{margin:0 0 12px;color:var(--mute);font-size:14px;font-style:italic}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.stem{margin:0 0 8px}
+.fig{display:block;max-width:100%;height:auto;margin:8px auto 10px}
+.fig text{font-family:"Times New Roman",serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);min-height:44px}
+.opt:hover{border-color:var(--brand)}
+.opt .lt{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f8;color:var(--brand-d);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--brand);background:#eef4fd}
+.opt.sel .lt{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .lt{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.stm{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line)}
+.stm:first-of-type{border-top:0}
+.stm .tx{flex:1 1 320px}
+.tf{display:flex;gap:6px}
+.tfb{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 14px;min-width:62px;font-weight:600;color:var(--ink)}
+.tfb.sel{border-color:var(--brand);background:#eef4fd;color:var(--brand-d)}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.ans{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ans label{font-weight:600}
+.ans input{font:inherit;width:140px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px}
+.ans input:focus{outline:2px solid #b9d0f5;border-color:var(--brand)}
+.ans input.right{border-color:var(--ok);background:var(--okbg)}
+.ans input.wrong{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:10px;padding:10px 12px;background:#f7f9fc;border-left:4px solid var(--brand);border-radius:6px;font-size:15px}
+.exp.ok{border-left-color:var(--ok)}
+.exp.bad{border-left-color:var(--bad)}
+.exp .verdict{font-weight:700}
+.sp{margin:6px 0 2px 0;padding-left:0}
+.sp .pt{font-weight:600}
+.lock{margin:6px 0 2px;font-size:14px;color:var(--mute)}
+details.sol{margin:8px 0 2px}
+details.sol[hidden],.lock[hidden]{display:none}
+details.sol summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:15px}
+details.sol .body{margin-top:6px;padding:10px 12px;background:#f7f9fc;border-left:4px solid var(--brand);border-radius:6px;font-size:15px}
+.result{display:none;background:#fff;border:2px solid var(--brand);border-radius:12px;padding:14px 18px;margin:0 0 18px}
+.result.show{display:block}
+.result h3{margin:0 0 6px;font-size:18px}
+.result .big{font-size:26px;font-weight:700;color:var(--brand-d)}
+.result table{border-collapse:collapse;margin:8px 0;font-size:15px}
+.result td,.result th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:10}
+.bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0}
+.bar .hint{font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
+.katex{font-size:1.05em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Luyện đề Học kì 1 – Toán 10</h1><p class="sub" id="sub">Mỗi lần vào là một đề mới, đúng cấu trúc đề kiểm tra</p></div>
+  <div class="tools">
+    <span class="chip">Mã đề: <b id="code"></b></span>
+    <span class="chip">Còn lại: <b id="timer">90:00</b></span>
+    <button class="btn ghost" id="copyBtn" type="button">Sao chép liên kết đề</button>
+    <button class="btn" id="newBtn" type="button">Đề mới</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="result" id="result" aria-live="polite"></div>
+  <div id="exam"></div>
+</main>
+
+<div class="bar"><div class="wrap">
+  <span class="hint" id="hint">Phần 1–3 được chấm tự động; Phần 4 tự đối chiếu hướng dẫn.</span>
+  <button class="btn" id="submitBtn" type="button">Nộp bài và chấm</button>
+</div></div>
+<footer>Số liệu được sinh ngẫu nhiên theo từng mã đề. Gửi “liên kết đề” cho bạn học để cùng làm một đề.</footer>
+
+<script>
+(function(){
+'use strict';
+var tex=String.raw;
+
+/* ============ Ngẫu nhiên có hạt giống ============ */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function RNG(seed){
+  var r=mulberry32(seed);
+  return {
+    int:function(a,b){return a+Math.floor(r()*(b-a+1));},
+    pick:function(arr){return arr[Math.floor(r()*arr.length)];},
+    chance:function(p){return r()<p;},
+    shuffle:function(arr){var x=arr.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=x[i];x[i]=x[j];x[j]=t;}return x;}
+  };
+}
+
+/* ============ Hàm định dạng toán học (LaTeX) ============ */
+var V=function(s){return tex`\overrightarrow{${s}}`;};
+function N(x){var s=String(Math.round(x*1e6)/1e6);return s.replace('.','{,}');}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function fr(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return String(n);return (n<0?'-':'')+tex`\frac{${Math.abs(n)}}{${d}}`;}
+function poly(ts){var out='';for(var i=0;i<ts.length;i++){var c=ts[i][0],v=ts[i][1];if(c===0)continue;var a=Math.abs(c);var body=(a===1&&v)?v:(a+v);if(!out)out=(c<0?'-':'')+body;else out+=(c>0?' + ':' - ')+body;}return out||'0';}
+function lin(v,c){return v+(c>0?' + '+c:c<0?' - '+(-c):'');}
+function sg(n){return n<0?' - '+(-n):' + '+n;}
+function par(n){return n<0?'('+n+')':String(n);}
+function iv(l,lc,r,rc){return (lc?'[':'(')+l+';'+r+(rc?']':')');}
+function sqrtStr(n){var k=1,m=n;for(var f=2;f*f<=m;f++){while(m%(f*f)===0){m/=f*f;k*=f;}}if(m===1)return String(k);return (k===1?'':k)+tex`\sqrt{${m}}`;}
+function pt(x,y){return '('+x+';'+y+')';}
+function sumA(a){return a.reduce(function(s,v){return s+v;},0);}
+function build(fn,R){for(var i=0;i<60;i++){try{return fn(R);}catch(e){if(i===59)throw e;}}}
+
+function mcq(R,stem,correct,cands,explain,fig){
+  var seen={};seen[correct]=1;var d=[];
+  cands.forEach(function(c){if(c!=null&&!seen[c]){seen[c]=1;d.push(c);}});
+  if(d.length<3)throw new Error('thiếu phương án nhiễu');
+  var pick=R.shuffle(d).slice(0,3);
+  var opts=[{h:correct,ok:true}].concat(pick.map(function(h){return {h:h,ok:false};}));
+  return {stem:stem,opts:R.shuffle(opts),explain:explain,fig:fig||''};
+}
+
+/* ============ Hình vẽ SVG ============ */
+function figSeg(n,p,q){
+  var W=520,x0=30,x1=490,y=46,u=(x1-x0)/n;
+  var s='<svg class="fig" width="520" viewBox="0 0 '+W+' 100" role="img" aria-label="Đoạn thẳng AB chia thành '+n+' phần bằng nhau">';
+  s+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#1f6fd1" stroke-width="3"/>';
+  for(var i=0;i<=n;i++)s+='<line x1="'+(x0+i*u)+'" y1="'+(y-9)+'" x2="'+(x0+i*u)+'" y2="'+(y+9)+'" stroke="#555" stroke-width="1.6"/>';
+  [[0,'A'],[p,'M'],[q,'N'],[n,'B']].forEach(function(a){
+    s+='<circle cx="'+(x0+a[0]*u)+'" cy="'+y+'" r="4.5" fill="#111"/><text x="'+(x0+a[0]*u)+'" y="'+(y-17)+'" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">'+a[1]+'</text>';
+  });
+  s+='<text x="'+((x0+x1)/2)+'" y="90" text-anchor="middle" font-size="13" fill="#666" font-family="system-ui,sans-serif">Các vạch chia cách đều nhau</text></svg>';
+  return s;
+}
+
+function figTri(a,b,th,noun){
+  var W=520,H=300,m=48;
+  var rad=th*Math.PI/180;
+  var C=[0,0],B=[b,0],A=[a*Math.cos(rad),a*Math.sin(rad)];
+  var minX=Math.min(0,A[0],b),maxX=Math.max(0,A[0],b),maxY=A[1];
+  var sc=Math.min((W-2*m)/(maxX-minX),(H-2*m)/maxY);
+  var ox=(W-(maxX-minX)*sc)/2-minX*sc, oy=H-m;
+  function P(p){return [ox+p[0]*sc,oy-p[1]*sc];}
+  var c=P(C),bb=P(B),aa=P(A);
+  var gx=(c[0]+bb[0]+aa[0])/3,gy=(c[1]+bb[1]+aa[1])/3;
+  function off(p,d){var dx=p[0]-gx,dy=p[1]-gy,l=Math.hypot(dx,dy)||1;return [p[0]+dx/l*d,p[1]+dy/l*d];}
+  var mid=[(aa[0]+bb[0])/2,(aa[1]+bb[1])/2];
+  var L=Math.hypot(aa[0]-bb[0],aa[1]-bb[1]);
+  var ang=Math.atan2(bb[1]-aa[1],bb[0]-aa[0])*180/Math.PI;
+  var s='<svg class="fig" width="500" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Tam giác ABC có hai đỉnh A, B ở hai phía của '+noun+'">';
+  s+='<ellipse cx="'+mid[0].toFixed(1)+'" cy="'+mid[1].toFixed(1)+'" rx="'+(L*0.3).toFixed(1)+'" ry="'+(L*0.09).toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mid[0].toFixed(1)+' '+mid[1].toFixed(1)+')" fill="#e3ebf5" stroke="#1f6fd1" stroke-width="1.4"/>';
+  s+='<text x="'+mid[0].toFixed(1)+'" y="'+(mid[1]-(L*0.13)).toFixed(1)+'" text-anchor="middle" font-size="14" fill="#335" font-family="system-ui,sans-serif">'+(noun==='hồ nước'?'Hồ':'Đồi')+'</text>';
+  s+='<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+aa[0]+'" y2="'+aa[1]+'" stroke="#555" stroke-width="1.8"/>';
+  s+='<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+bb[0]+'" y2="'+bb[1]+'" stroke="#555" stroke-width="1.8"/>';
+  s+='<line x1="'+aa[0]+'" y1="'+aa[1]+'" x2="'+bb[0]+'" y2="'+bb[1]+'" stroke="#1f6fd1" stroke-width="1.8" stroke-dasharray="6 4"/>';
+  var r=26,ex=c[0]+r*Math.cos(rad),ey=c[1]-r*Math.sin(rad);
+  s+='<path d="M'+(c[0]+r)+' '+c[1]+' A'+r+' '+r+' 0 0 0 '+ex.toFixed(1)+' '+ey.toFixed(1)+'" fill="none" stroke="#1f6fd1" stroke-width="1.6"/>';
+  var al=[c[0]+(r+20)*Math.cos(rad/2),c[1]-(r+20)*Math.sin(rad/2)+4];
+  s+='<text x="'+al[0].toFixed(1)+'" y="'+al[1].toFixed(1)+'" text-anchor="middle" font-size="14" font-family="system-ui,sans-serif">'+th+'°</text>';
+  [[c,'C'],[aa,'A'],[bb,'B']].forEach(function(e){
+    var o=off(e[0],17);
+    s+='<circle cx="'+e[0][0].toFixed(1)+'" cy="'+e[0][1].toFixed(1)+'" r="4" fill="#111"/><text x="'+o[0].toFixed(1)+'" y="'+(o[1]+6).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" font-style="italic">'+e[1]+'</text>';
+  });
+  var m1=[(c[0]+aa[0])/2,(c[1]+aa[1])/2],m2=[(c[0]+bb[0])/2,(c[1]+bb[1])/2];
+  var sl=aa[0]<=c[0]+(bb[0]-c[0])/2?-1:1;
+  s+='<text x="'+(m1[0]+sl*-14*-1).toFixed(1)+'" y="'+(m1[1]).toFixed(1)+'" text-anchor="'+(sl<0?'end':'start')+'" font-size="14" font-family="system-ui,sans-serif">CA = '+a+' m</text>';
+  s+='<text x="'+m2[0].toFixed(1)+'" y="'+(m2[1]+24).toFixed(1)+'" text-anchor="middle" font-size="14" font-family="system-ui,sans-serif">CB = '+b+' m</text>';
+  var m3=[mid[0],mid[1]];
+  s+='<text x="'+m3[0].toFixed(1)+'" y="'+(m3[1]+(L*0.09)+18).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" font-family="system-ui,sans-serif" fill="#1f5fbf">AB = ?</text>';
+  s+='</svg>';
+  return s;
+}
+
+var DIRS={'Bắc':[0,1],'Nam':[0,-1],'Đông':[1,0],'Tây':[-1,0]};
+function figVel(d1,v1,d2,v2,lab){
+  var W=520,H=230;
+  var e1=DIRS[d1],e2=DIRS[d2];
+  var sc=105/Math.max(v1,v2);
+  var o=[0,0],p1=[e1[0]*v1*sc,e1[1]*v1*sc],p2=[e2[0]*v2*sc,e2[1]*v2*sc],p=[p1[0]+p2[0],p1[1]+p2[1]];
+  var xs=[0,p1[0],p2[0],p[0]],ys=[0,p1[1],p2[1],p[1]];
+  var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+  var bx=(maxX-minX),by=(maxY-minY);
+  var tx=215-(minX+maxX)/2,ty=H/2+(minY+maxY)/2;
+  function T(q){return [q[0]+tx,ty-q[1]];}
+  var O=T(o),P1=T(p1),P2=T(p2),PP=T(p);
+  var cen=[(O[0]+PP[0])/2,(O[1]+PP[1])/2];
+  function lblPos(a,b,d){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;var dx=mx-cen[0],dy=my-cen[1],l=Math.hypot(dx,dy)||1;var x=mx+dx/l*d,y=my+dy/l*d;var anc=dx/l>0.3?'start':dx/l<-0.3?'end':'middle';return [x,y+4,anc];}
+  var s='<svg class="fig" width="520" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Hai vận tốc vuông góc và vận tốc thực tế">';
+  s+='<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fd1"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8622a"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>';
+  s+='<line x1="'+P1[0]+'" y1="'+P1[1]+'" x2="'+PP[0]+'" y2="'+PP[1]+'" stroke="#aaa" stroke-width="1.2" stroke-dasharray="5 4"/>';
+  s+='<line x1="'+P2[0]+'" y1="'+P2[1]+'" x2="'+PP[0]+'" y2="'+PP[1]+'" stroke="#aaa" stroke-width="1.2" stroke-dasharray="5 4"/>';
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+P1[0]+'" y2="'+P1[1]+'" stroke="#1f6fd1" stroke-width="2.6" marker-end="url(#ah1)"/>';
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+P2[0]+'" y2="'+P2[1]+'" stroke="#1f6fd1" stroke-width="2.6" marker-end="url(#ah1)"/>';
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+PP[0]+'" y2="'+PP[1]+'" stroke="#e8622a" stroke-width="2.6" marker-end="url(#ah2)"/>';
+  s+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="4.5" fill="#111"/>';
+  var l1=lblPos(O,P1,16),l2=lblPos(O,P2,16);
+  s+='<text x="'+l1[0].toFixed(1)+'" y="'+l1[1].toFixed(1)+'" text-anchor="'+l1[2]+'" font-size="14" font-family="system-ui,sans-serif">'+lab[0]+': '+v1+' km/h</text>';
+  s+='<text x="'+l2[0].toFixed(1)+'" y="'+l2[1].toFixed(1)+'" text-anchor="'+l2[2]+'" font-size="14" font-family="system-ui,sans-serif">'+lab[1]+': '+v2+' km/h</text>';
+  var rd=[PP[0]-O[0],PP[1]-O[1]],rl=Math.hypot(rd[0],rd[1])||1;
+  var lp=[PP[0]+rd[0]/rl*14,PP[1]+rd[1]/rl*14+4],anc=rd[0]/rl>0.3?'start':rd[0]/rl<-0.3?'end':'middle';
+  if(Math.abs(rd[0]/rl)<=0.3){lp[1]=PP[1]+(rd[1]>0?14:18)*(rd[1]/rl>0?1:1)+0;}
+  s+='<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="'+anc+'" font-size="14" font-weight="700" fill="#b0451a" font-family="system-ui,sans-serif">'+lab[2]+': ? km/h</text>';
+  // la bàn
+  var cx=450,cy=50;
+  [['B',0,-1],['N',0,1],['Đ',1,0],['T',-1,0]].forEach(function(e){
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+e[1]*24)+'" y2="'+(cy+e[2]*24)+'" stroke="#888" stroke-width="1.3" marker-end="url(#ah3)"/>';
+    s+='<text x="'+(cx+e[1]*38)+'" y="'+(cy+e[2]*34+5)+'" text-anchor="middle" font-size="14" font-weight="700" font-family="system-ui,sans-serif">'+e[0]+'</text>';
+  });
+  s+='<text x="'+cx+'" y="112" text-anchor="middle" font-size="12" fill="#666" font-family="system-ui,sans-serif">B: Bắc · N: Nam</text><text x="'+cx+'" y="128" text-anchor="middle" font-size="12" fill="#666" font-family="system-ui,sans-serif">Đ: Đông · T: Tây</text>';
+  s+='</svg>';
+  return s;
+}
+
+/* ============ PHẦN 1: 12 câu trắc nghiệm ============ */
+function g1(R){
+  var a=R.int(-6,0),c=a+R.int(1,3),b=c+R.int(1,3),d=b+R.int(1,3);
+  var la=R.chance(.5),ra=R.chance(.5),lb=R.chance(.5),rb=R.chance(.5);
+  var A=iv(a,la,b,ra),B=iv(c,lb,d,rb),inter=R.chance(.55),ans,cands,exp;
+  if(inter){
+    ans=iv(c,lb,b,ra);
+    cands=[iv(c,!lb,b,ra),iv(c,lb,b,!ra),iv(c,!lb,b,!ra),iv(a,la,d,rb),iv(a,la,b,ra),iv(c,lb,d,rb)];
+    exp=tex`$A\cap B$ gồm các số vừa thuộc $A$ vừa thuộc $B$: đầu mút trái là ${c} (lấy theo $B$), đầu mút phải là ${b} (lấy theo $A$). Vậy $A\cap B=${ans}$.`;
+  }else{
+    ans=iv(a,la,d,rb);
+    cands=[iv(a,!la,d,rb),iv(a,la,d,!rb),iv(a,!la,d,!rb),iv(c,lb,b,ra),iv(a,la,b,ra),iv(c,lb,d,rb)];
+    exp=tex`$A\cup B$ gồm các số thuộc $A$ hoặc thuộc $B$: đầu mút trái là ${a} (lấy theo $A$), đầu mút phải là ${d} (lấy theo $B$). Vậy $A\cup B=${ans}$.`;
+  }
+  return mcq(R,tex`Cho hai tập hợp $A=${A}$ và $B=${B}$. Tập hợp $A ${inter?'\\cap':'\\cup'} B$ là`,ans,cands,exp);
+}
+
+function g2(R){
+  var cfg=R.pick([['a','c','B','b'],['b','c','A','a'],['a','b','C','c']]);
+  var x=R.int(3,9),y=R.int(3,9),ang=R.pick([60,120]);
+  var n=x*x+y*y+(ang===60?-x*y:x*y);
+  var ans=sqrtStr(n);
+  var wrong=x*x+y*y+(ang===60?x*y:-x*y);
+  var cands=[sqrtStr(wrong),String(n),sqrtStr(x*x+y*y),String(x+y),sqrtStr(x*x+y*y+2*x*y),sqrtStr(Math.abs(x*x+y*y-2*x*y)||1),String(Math.abs(x-y)+1)];
+  var z=cfg[3],ca=cfg[2];
+  var exp=tex`Áp dụng định lí côsin: $${z}^{2}=${cfg[0]}^{2}+${cfg[1]}^{2}-2\cdot ${cfg[0]}\cdot ${cfg[1]}\cos ${ca}=${x}^{2}+${y}^{2}-2\cdot ${x}\cdot ${y}\cdot\cos ${ang}^{\circ}=${n}$, suy ra $${z}=${ans}$.`;
+  return mcq(R,tex`Cho tam giác $ABC$ có $${cfg[0]}=${x}$, $${cfg[1]}=${y}$ và $\widehat{${ca}}=${ang}^{\circ}$. Độ dài cạnh $${z}$ bằng`,ans,cands,exp);
+}
+
+function g3(R){
+  var cfg=R.pick([['b','c','A'],['a','c','B'],['a','b','C']]);
+  var ang=R.pick([30,150,60,120,45,135]);
+  var ev=[4,6,8,10,12];
+  var p=R.pick(ev),q=R.pick(ev);
+  var k=p*q/4;
+  var kind=(ang===30||ang===150)?1:(ang===60||ang===120)?3:2;
+  var rad=function(kk,m){return (kk===1?'':kk)+tex`\sqrt{${m}}`;};
+  var ans=kind===1?String(k):rad(k,kind);
+  var sinS=kind===1?tex`\frac{1}{2}`:kind===3?tex`\frac{\sqrt{3}}{2}`:tex`\frac{\sqrt{2}}{2}`;
+  var cands=[String(2*k),String(k),rad(k,3),rad(k,2),rad(2*k,3),rad(2*k,2),String(4*k)];
+  var exp=tex`$S=\frac{1}{2}${cfg[0]}${cfg[1]}\sin ${cfg[2]}=\frac{1}{2}\cdot ${p}\cdot ${q}\cdot\sin ${ang}^{\circ}=\frac{1}{2}\cdot ${p}\cdot ${q}\cdot ${sinS}=${ans}$.`;
+  return mcq(R,tex`Cho tam giác $ABC$ có $${cfg[0]}=${p}$, $${cfg[1]}=${q}$ và $\widehat{${cfg[2]}}=${ang}^{\circ}$. Diện tích tam giác $ABC$ bằng`,ans,cands,exp);
+}
+
+function g4(R){
+  var P={A:[0,0],B:[3,0],D:[1,2]};P.C=[P.B[0]+P.D[0],P.B[1]+P.D[1]];
+  var pts=['A','B','C','D'],all=[];
+  pts.forEach(function(p){pts.forEach(function(q){if(p!==q)all.push(p+q);});});
+  function vec(s){return [P[s[1]][0]-P[s[0]][0],P[s[1]][1]-P[s[0]][1]];}
+  var T=[],F=[],style=R.chance(.78)?'op':'eq';
+  if(style==='op'){
+    all.forEach(function(x){all.forEach(function(y){
+      if(x===y||x[0]!==y[0])return;
+      ['+','-'].forEach(function(op){all.forEach(function(z){
+        if(z===x||z===y)return;
+        var vx=vec(x),vy=vec(y),vz=vec(z);
+        var r=op==='+'?[vx[0]+vy[0],vx[1]+vy[1]]:[vx[0]-vy[0],vx[1]-vy[1]];
+        var ok=r[0]===vz[0]&&r[1]===vz[1];
+        (ok?T:F).push({x:x,y:y,op:op,z:z});
+      });});
+    });});
+  }else{
+    all.forEach(function(x){all.forEach(function(z){
+      if(x===z)return;var vx=vec(x),vz=vec(z);
+      ((vx[0]===vz[0]&&vx[1]===vz[1])?T:F).push({x:x,z:z});
+    });});
+  }
+  function show(o){return style==='op'?V(o.x)+(o.op==='+'?'+':'-')+V(o.y)+'='+V(o.z):V(o.x)+'='+V(o.z);}
+  var t=R.pick(T),fs=R.shuffle(F).slice(0,3);
+  var ans=show(t),cands=fs.map(show);
+  var exp=tex`Với hình bình hành $ABCD$: $${V('AB')}=${V('DC')}$, $${V('AD')}=${V('BC')}$, $${V('AB')}+${V('AD')}=${V('AC')}$ (quy tắc hình bình hành) và $${V('AB')}-${V('AD')}=${V('DB')}$. Đẳng thức đúng là $${ans}$.`;
+  return mcq(R,tex`Cho hình bình hành $ABCD$. Đẳng thức nào sau đây đúng?`,ans,cands,exp);
+}
+
+function g5(R){
+  var n=R.pick([4,5,6,8]),p=R.int(1,n-2),q=R.int(p+1,n-1);
+  var segs={AM:[0,p],MN:[p,q],NB:[q,n],AN:[0,q],MB:[p,n]};
+  var len=function(s){return segs[s][1]-segs[s][0];};
+  var names=R.shuffle(Object.keys(segs)).slice(0,4),corr=R.pick(names);
+  var allK=[];Object.keys(segs).forEach(function(s){if(allK.indexOf(len(s))<0)allK.push(len(s));});
+  var opts=names.map(function(s){
+    if(s===corr)return {h:V(s)+'='+fr(len(s),n)+V('AB'),ok:true};
+    var ks=allK.filter(function(k){return k!==len(s);});
+    var k=R.pick(ks);
+    return {h:V(s)+'='+fr(k,n)+V('AB'),ok:false};
+  });
+  var lines=Object.keys(segs).map(function(s){return tex`$${V(s)}=${fr(len(s),n)}${V('AB')}$`;}).join(', ');
+  var exp=tex`Đoạn $AB$ gồm ${n} phần bằng nhau; $A$ ở vạch 0, $M$ ở vạch ${p}, $N$ ở vạch ${q}, $B$ ở vạch ${n}. Do đó ${lines}. Đáp án đúng: $${V(corr)}=${fr(len(corr),n)}${V('AB')}$.`;
+  return {stem:tex`Cho đoạn thẳng $AB$ được chia thành ${n} phần bằng nhau bởi các vạch chia như hình vẽ, trong đó $M$, $N$ là hai điểm nằm trên đoạn $AB$. Đẳng thức nào sau đây đúng?`,opts:opts,explain:exp,fig:figSeg(n,p,q)};
+}
+
+function g6(R){
+  var d=R.pick([[3,4],[5,12],[6,8],[8,15],[9,12],[4,3],[12,5]]);
+  var dx=d[0],dy=d[1],h=Math.round(Math.hypot(dx,dy)),k=R.pick([2,3,4]);
+  var sx=R.chance(.5)?1:-1,sy=R.chance(.5)?1:-1;
+  var x1=R.int(-5,5),y1=R.int(-5,5),x2=x1+sx*dx,y2=y1+sy*dy,L=k*h;
+  var cands=[h,k*(dx+dy),k*k*h,L+h,L-h,L+k].map(String);
+  var exp=tex`$${V('AB')}=(${x2-x1};${y2-y1})$ nên $|${V('AB')}|=\sqrt{${par(x2-x1)}^{2}+${par(y2-y1)}^{2}}=${h}$. Vậy $|\vec{u}|=${k}\cdot ${h}=${L}$.`;
+  return mcq(R,tex`Cho hai điểm $A(${x1};${y1})$ và $B(${x2};${y2})$. Độ dài của vectơ $\vec{u}=${k}${V('AB')}$ bằng`,String(L),cands,exp);
+}
+
+function g7(R){
+  var cen=R.chance(.5),cands,ans,stem,exp;
+  function adj(v,m){return v-((((v)%m)+m)%m);}
+  if(cen){
+    var x1=R.int(-5,5),x2=R.int(-5,5),y1=R.int(-5,5),y2=R.int(-5,5),x3=R.int(-5,5),y3=R.int(-5,5);
+    x3=adj(x1+x2+x3,3)-x1-x2;y3=adj(y1+y2+y3,3)-y1-y2;
+    var sx=x1+x2+x3,sy=y1+y2+y3,gx=sx/3,gy=sy/3;
+    ans=pt(gx,gy);
+    cands=[pt(sx,sy),pt(gy,gx),pt(-gx,gy),pt(gx,-gy),pt(gx+1,gy),pt(gx,gy+1),pt(gx-1,gy-1)];
+    stem=tex`Cho tam giác $ABC$ có $A${pt(x1,y1)}$, $B${pt(x2,y2)}$, $C${pt(x3,y3)}$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là`;
+    exp=tex`$G=\left(\frac{${x1}+${par(x2)}+${par(x3)}}{3};\frac{${y1}+${par(y2)}+${par(y3)}}{3}\right)=${ans}$.`;
+  }else{
+    var a1=R.int(-6,6),b1=R.int(-6,6),a2=R.int(-6,6),b2=R.int(-6,6);
+    a2=a1+adj(a1+a2,2)-a1+0;
+    a2=adj(a1+a2,2)-a1;b2=adj(b1+b2,2)-b1;
+    var mx=(a1+a2)/2,my=(b1+b2)/2;
+    ans=pt(mx,my);
+    cands=[pt(a1+a2,b1+b2),pt(my,mx),pt(-mx,my),pt(mx,-my),pt(mx+1,my),pt(mx,my+1),pt(mx-1,my-1)];
+    stem=tex`Cho hai điểm $A${pt(a1,b1)}$ và $B${pt(a2,b2)}$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là`;
+    exp=tex`$I=\left(\frac{${a1}+${par(a2)}}{2};\frac{${b1}+${par(b2)}}{2}\right)=${ans}$.`;
+  }
+  return mcq(R,stem,ans,cands,exp);
+}
+
+function g8(R){
+  var m,p,r,q,ok=false;
+  for(var i=0;i<200&&!ok;i++){
+    m=R.pick([-4,-3,-2,-1,1,2,3,4]);p=R.int(1,3);r=R.int(1,5);
+    if(p+r===0)continue;
+    var qq=-m*(p+r)/p;
+    if(Number.isInteger(qq)&&qq!==0&&Math.abs(qq)<=6){q=qq;ok=true;}
+  }
+  if(!ok)throw new Error('g8');
+  var cands=['m='+(-m),'m='+(m+1),'m='+(m-1),'m='+(m+2),'m='+(-m-1),'m='+(p*q)].filter(function(s){return true;});
+  var exp=tex`$\vec{a}\cdot\vec{b}=${p}(${lin('m',q)})+${r}m=${p+r}m${sg(p*q)}$. Để $\vec{a}\perp\vec{b}$ thì $${p+r}m${sg(p*q)}=0$, suy ra $m=${m}$.`;
+  return mcq(R,tex`Cho hai vectơ $\vec{a}=(${p};m)$ và $\vec{b}=(${lin('m',q)};${r})$. Tìm $m$ để $\vec{a}\perp\vec{b}$.`,'m='+m,cands,exp);
+}
+
+function g9(R){
+  var ctx=R.pick([{t:'Điểm kiểm tra Toán của 10 học sinh',lo:5,hi:10},{t:'Số bàn thắng một đội bóng ghi được trong 10 trận đấu',lo:0,hi:5},{t:'Số cuốn sách thư viện cho mượn trong mỗi ngày của 10 ngày',lo:4,hi:12}]);
+  var xs=[];for(var i=0;i<10;i++)xs.push(R.int(ctx.lo,ctx.hi));
+  var sum=sumA(xs),mean=sum/10;
+  var so=xs.slice().sort(function(a,b){return a-b;}),med=(so[4]+so[5])/2;
+  var cnt={},mode=so[0];xs.forEach(function(v){cnt[v]=(cnt[v]||0)+1;});Object.keys(cnt).forEach(function(k){if(cnt[k]>cnt[mode])mode=+k;});
+  var raw=[med,mode,mean+0.5,mean-0.5,mean+1,mean-1,sum/9];
+  var cands=raw.filter(function(v){return v>=0;}).map(function(v){return N(Math.round(v*100)/100);});
+  var exp=tex`Tổng các giá trị bằng ${sum}, nên số trung bình là $\bar{x}=\frac{${sum}}{10}=${N(mean)}$.`;
+  return mcq(R,tex`${ctx.t}: $${xs.join(';')}$. Số trung bình của mẫu số liệu là`,N(mean),cands,exp);
+}
+
+function g10(R){
+  var a=R.pick([1,2,3,-1,-2]),x0=R.pick([-4,-3,-2,-1,1,2,3,4]),b=-2*a*x0,c=R.int(-6,8);
+  var y0=c-a*x0*x0;
+  var f=poly([[a,'x^{2}'],[b,'x'],[c,'']]);
+  var ans=pt(x0,y0);
+  var cands=[pt(-x0,y0),pt(x0,c),pt(-x0,c),pt(x0,-y0),pt(2*x0,y0),pt(x0,y0+c),pt(-x0,-y0)];
+  var exp=tex`Hoành độ đỉnh: $x_I=-\frac{b}{2a}=-\frac{${par(b)}}{${2*a}}=${x0}$. Tung độ đỉnh: $y_I=f(${x0})=${y0}$. Vậy $I${ans}$.`;
+  return mcq(R,tex`Parabol $y=${f}$ có tọa độ đỉnh là`,ans,cands,exp);
+}
+
+function g11(R){
+  var ctx=R.pick([
+    {t:'Nhiệt độ cao nhất (°C) trong 10 ngày liên tiếp ở một thành phố vào mùa hè',lo:24,hi:34},
+    {t:'Số sản phẩm một công nhân hoàn thành trong mỗi ngày của 10 ngày làm việc',lo:40,hi:60},
+    {t:'Thời gian (phút) một học sinh đi từ nhà đến trường trong 10 buổi sáng',lo:15,hi:28},
+    {t:'Số khách vào một cửa hàng trong mỗi ngày của 10 ngày (đơn vị: chục người)',lo:20,hi:38}
+  ]);
+  var mu=R.int(ctx.lo+3,ctx.hi-3),xs=[],i;
+  for(i=0;i<9;i++)xs.push(mu+R.int(-6,6));
+  var last=10*mu-sumA(xs);
+  if(Math.abs(last-mu)>8)throw new Error('g11');
+  xs.push(last);xs=R.shuffle(xs);
+  var devs=xs.map(function(v){return (v-mu)*(v-mu);}),S=sumA(devs),v10=S/10;
+  var r2=function(v){return N(Math.round(v*100)/100);};
+  var cands=[r2(S/9),r2(Math.sqrt(v10)),String(S),r2(v10+1),r2(v10/2),r2(Math.sqrt(S/9))];
+  var exp=tex`Số trung bình $\bar{x}=${mu}$. Tổng bình phương độ lệch: $\sum(x_i-${mu})^{2}=${devs.join('+')}=${S}$. Phương sai $s^{2}=\frac{${S}}{10}=${N(v10)}$.`;
+  return mcq(R,tex`${ctx.t} được ghi lại như sau: $${xs.join(';')}$. Phương sai của mẫu số liệu trên là`,N(v10),cands,exp);
+}
+
+function g12(R){
+  var m1,m2,r,s;
+  for(var i=0;i<200;i++){
+    m1=R.int(-5,0);m2=m1+R.pick([1,3,5]);
+    r=(m1+m2-1)/2;
+    if(r!==0&&Number.isInteger(r))break;
+    if(i===199)throw new Error('g12');
+  }
+  s=r*r-m1*m2;
+  var f=tex`x^{2}+2(${lin('m',-r)})x+${lin('m',s)}`;
+  var ans=tex`${m1}\lt m\lt ${m2}`;
+  var cands=[tex`m\lt ${m1}\text{ hoặc }m\gt ${m2}`,tex`${m1}\le m\le ${m2}`,tex`m\gt ${m2}`,tex`m\lt ${m1}`,tex`m\le ${m1}\text{ hoặc }m\ge ${m2}`];
+  var dl=poly([[1,'m^{2}'],[-(m1+m2),'m'],[m1*m2,'']]);
+  var exp=tex`Vì $a=1\gt 0$ nên $f(x)\gt 0$ với mọi $x\in\mathbb{R}$ khi và chỉ khi $\Delta'\lt 0$. Ta có $\Delta'=(${lin('m',-r)})^{2}-(${lin('m',s)})=${dl}$. Do đó $\Delta'\lt 0\Leftrightarrow ${m1}\lt m\lt ${m2}$.`;
+  return mcq(R,tex`Tìm $m$ để $f(x)=${f}\gt 0$ với mọi $x\in\mathbb{R}$.`,ans,cands,exp);
+}
+
+/* ============ PHẦN 2: Đúng – Sai ============ */
+function g21(R){
+  var x1=R.int(-1,3),x2=x1+R.int(2,4),S=x1+x2,Pp=x1*x2;
+  var f=function(x){return x*x-S*x+Pp;};
+  var fs=poly([[1,'x^{2}'],[-S,'x'],[Pp,'']]),gs=lin('x',-x1);
+  var st=[];
+  (function(){
+    var xp=R.int(-1,5),ok=R.chance(.5),yp=ok?f(xp):f(xp)+R.pick([-2,-1,1,2]),tr=f(xp)===yp;
+    st.push({h:tex`Điểm $A(${xp};${yp})$ nằm trên parabol $(P)$.`,truth:tr,exp:tex`$f(${xp})=${f(xp)}$ ${tr?tex`bằng tung độ của $A$ (${yp}), nên $A\in(P)$`:tex`khác tung độ của $A$ (${yp}), nên $A\notin(P)$`}.`});
+  })();
+  (function(){
+    var h=R.int(-6,3),delta=(x2-x1)*(x2-x1)+4*h,tr=delta>0;
+    st.push({h:tex`Đồ thị của hàm số $y=f(x)$ cắt đường thẳng $y=${h}$ tại 2 điểm phân biệt.`,truth:tr,
+      exp:tex`Phương trình hoành độ giao điểm $f(x)=${h}\Leftrightarrow ${poly([[1,'x^{2}'],[-S,'x'],[Pp-h,'']])}=0$ có $\Delta=${delta}$ ${delta>0?tex`$\gt 0$ nên có 2 nghiệm phân biệt`:delta===0?tex`$=0$ nên chỉ có 1 nghiệm (tiếp xúc)`:tex`$\lt 0$ nên vô nghiệm`}.`});
+  })();
+  (function(){
+    var ops=[{s:'\\le',k:'le'},{s:'\\lt',k:'lt'},{s:'\\ge',k:'ge'},{s:'\\gt',k:'gt'}];
+    var setOf={le:iv(x1,1,x2,1),lt:iv(x1,0,x2,0),ge:tex`(-\infty;${x1}]\cup[${x2};+\infty)`,gt:tex`(-\infty;${x1})\cup(${x2};+\infty)`};
+    var op=R.pick(ops),ck=R.chance(.5)?op.k:R.pick(ops.filter(function(o){return o.k!==op.k;})).k,tr=ck===op.k;
+    st.push({h:tex`Tập nghiệm của bất phương trình $f(x)${op.s}0$ là $${setOf[ck]}$.`,truth:tr,
+      exp:tex`$f(x)=(x-${par(x1)})(x-${par(x2)})$ có hệ số $a=1\gt 0$ và hai nghiệm ${x1}; ${x2}. Tập nghiệm của $f(x)${op.s}0$ là $${setOf[op.k]}$.`});
+  })();
+  (function(){
+    var sols=[x1,x2+1],mode=R.int(0,2),u,v;
+    if(mode===0){u=x1-R.int(1,2);v=x2+1+R.int(1,2);}
+    else if(mode===1){u=x1-R.int(1,2);v=x2+1;}
+    else{u=x1;v=x2+1+R.int(1,2);}
+    var tr=sols.every(function(s){return u<s&&s<v;});
+    st.push({h:tex`Tất cả các nghiệm của phương trình $\sqrt{f(x)}=\sqrt{g(x)}$ đều thuộc khoảng $(${u};${v})$.`,truth:tr,
+      exp:tex`$f(x)=g(x)\Leftrightarrow (x-${par(x1)})(x-${par(x2+1)})=0\Leftrightarrow x=${x1}$ hoặc $x=${x2+1}$ (cả hai đều thỏa $g(x)\ge 0$). ${tr?'Cả hai nghiệm đều thuộc khoảng đã cho.':'Có nghiệm không thuộc khoảng đã cho.'}`});
+  })();
+  return {stem:tex`Cho hai hàm số $f(x)=${fs}$ và $g(x)=${gs}$. Đồ thị của hàm số $y=f(x)$ là đường cong parabol $(P)$.`,stmts:st};
+}
+
+function g22(R){
+  var A,B,C,tries=0;
+  for(;;){
+    if(++tries>500)throw new Error('g22');
+    A=[R.int(-4,4),R.int(-4,4)];B=[R.int(-4,4),R.int(-4,4)];
+    if(R.chance(.25)){var k=R.pick([2,-1,3]);C=[A[0]+k*(B[0]-A[0]),A[1]+k*(B[1]-A[1])];}else C=[R.int(-4,4),R.int(-4,4)];
+    var same=function(p,q){return p[0]===q[0]&&p[1]===q[1];};
+    if(same(A,B)||same(A,C)||same(B,C))continue;
+    if(Math.max.apply(null,[A,B,C].reduce(function(s,p){return s.concat(p.map(Math.abs));},[]))>8)continue;
+    break;
+  }
+  var AB=[B[0]-A[0],B[1]-A[1]],AC=[C[0]-A[0],C[1]-A[1]],CA=[A[0]-C[0],A[1]-C[1]];
+  var cross=AB[0]*AC[1]-AB[1]*AC[0],dot=AB[0]*CA[0]+AB[1]*CA[1];
+  var bump=function(){return R.pick([-2,-1,1,2]);};
+  var st=[];
+  (function(){
+    var ok=R.chance(.5),cl=[AB[0],AB[1],AC[0],AC[1]];
+    if(!ok)cl[R.int(0,3)]+=bump();
+    var tr=cl[0]===AB[0]&&cl[1]===AB[1]&&cl[2]===AC[0]&&cl[3]===AC[1];
+    st.push({h:tex`$${V('AB')}=${pt(cl[0],cl[1])}$ và $${V('AC')}=${pt(cl[2],cl[3])}$.`,truth:tr,exp:tex`Ta có $${V('AB')}=${pt(AB[0],AB[1])}$ và $${V('AC')}=${pt(AC[0],AC[1])}$.`});
+  })();
+  (function(){
+    var tri=R.chance(.5),col=cross===0,tr=tri?!col:col;
+    st.push({h:tri?tex`Ba điểm $A$, $B$, $C$ lập thành một tam giác.`:tex`Ba điểm $A$, $B$, $C$ thẳng hàng.`,truth:tr,
+      exp:tex`$${AB[0]}\cdot ${par(AC[1])}-${par(AB[1])}\cdot ${par(AC[0])}=${cross}$ ${col?tex`nên $${V('AB')}$ và $${V('AC')}$ cùng phương: $A$, $B$, $C$ thẳng hàng`:tex`$\ne 0$ nên $${V('AB')}$ và $${V('AC')}$ không cùng phương: $A$, $B$, $C$ không thẳng hàng, tạo thành một tam giác`}.`});
+  })();
+  (function(){
+    var ok=R.chance(.5),cl=ok?dot:dot+R.pick([-3,-2,-1,1,2,3]),tr=cl===dot;
+    st.push({h:tex`Tích vô hướng $${V('AB')}\cdot ${V('CA')}=${cl}$.`,truth:tr,exp:tex`$${V('CA')}=${pt(CA[0],CA[1])}$ nên $${V('AB')}\cdot ${V('CA')}=${AB[0]}\cdot ${par(CA[0])}+${par(AB[1])}\cdot ${par(CA[1])}=${dot}$.`});
+  })();
+  (function(){
+    var ok=R.chance(.5);
+    if(R.chance(.5)){
+      var E=[2*A[0]-B[0],2*A[1]-B[1]],cl=E.slice();if(!ok)cl[R.int(0,1)]+=bump();
+      var tr=cl[0]===E[0]&&cl[1]===E[1];
+      st.push({h:tex`Điểm $E${pt(cl[0],cl[1])}$ là điểm đối xứng với $B$ qua $A$.`,truth:tr,exp:tex`$E$ đối xứng với $B$ qua $A$ nên $A$ là trung điểm của $BE$: $E=(2\cdot ${par(A[0])}-${par(B[0])};2\cdot ${par(A[1])}-${par(B[1])})=${pt(E[0],E[1])}$.`});
+    }else{
+      var M=[3*C[0]-A[0]-B[0],3*C[1]-A[1]-B[1]],cm=M.slice();if(!ok)cm[R.int(0,1)]+=bump();
+      var tr2=cm[0]===M[0]&&cm[1]===M[1];
+      st.push({h:tex`Điểm $M${pt(cm[0],cm[1])}$ thì $C$ là trọng tâm tam giác $ABM$.`,truth:tr2,exp:tex`$C$ là trọng tâm tam giác $ABM$ nên $M=(3\cdot ${par(C[0])}-${par(A[0])}-${par(B[0])};3\cdot ${par(C[1])}-${par(A[1])}-${par(B[1])})=${pt(M[0],M[1])}$.`});
+    }
+  })();
+  return {stem:tex`Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A${pt(A[0],A[1])}$, $B${pt(B[0],B[1])}$, $C${pt(C[0],C[1])}$.`,stmts:st};
+}
+
+/* ============ PHẦN 3: Trả lời ngắn ============ */
+function g31(R){
+  var n=R.pick([9,10,11,12]),xs=[];
+  for(var i=0;i<n;i++)xs.push(R.int(3,30));
+  var so=xs.slice().sort(function(a,b){return a-b;});
+  var half=Math.floor(n/2),low=so.slice(0,half);
+  var med=function(a){var m=a.length;return m%2?a[(m-1)/2]:(a[m/2-1]+a[m/2])/2;};
+  var q1=med(low);
+  var exp=tex`Sắp xếp: $${so.join(';')}$. ${n%2?`Cỡ mẫu $n=${n}$ lẻ, trung vị là ${so[(n-1)/2]}; nửa dưới gồm ${half} số đầu`:`Cỡ mẫu $n=${n}$ chẵn; nửa dưới gồm ${half} số đầu`}: $${low.join(';')}$. Do đó $Q_1=${N(q1)}$.`;
+  return {stem:tex`Cho mẫu số liệu: $${xs.join(';')}$. Tìm tứ phân vị thứ nhất $Q_1$ của mẫu số liệu.`,ans:q1,exp:exp,unit:''};
+}
+
+function g32(R){
+  var r1=R.int(-4,1),r2=r1+R.int(2,6),k=R.pick([1,1,2]);
+  var uv=R.pick([[2,3],[3,2],[1,2],[2,1],[3,1],[1,3]]),u=uv[0],v=uv[1];
+  var f=poly([[-k,'x^{2}'],[k*(r1+r2),'x'],[-k*r1*r2,'']]);
+  var ans=u*r2-v*r1;
+  var exp=tex`$${f}\ge 0\Leftrightarrow ${k===1?'':k}(x-${par(r1)})(x-${par(r2)})\le 0\Leftrightarrow ${r1}\le x\le ${r2}$. Vậy $a=${r1}$, $b=${r2}$ và $P=${u}\cdot ${par(r2)}-${v}\cdot ${par(r1)}=${ans}$.`;
+  var co=function(c,s){return (c===1?'':c)+s;};
+  return {stem:tex`Tập nghiệm của bất phương trình $${f}\ge 0$ có dạng $[a;b]$. Tính giá trị $P=${co(u,'b')}-${co(v,'a')}$.`,ans:ans,exp:exp,unit:''};
+}
+
+function g33(R){
+  var tab=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[5,16,19,120],[7,8,13,120],[11,24,31,120]];
+  var t=R.pick(tab),a=t[0]*10,b=t[1]*10,c=t[2]*10,th=t[3];
+  if(R.chance(.5)){var tmp=a;a=b;b=tmp;}
+  var noun=R.pick(['hồ nước','ngọn đồi']);
+  var exp=tex`Áp dụng định lí côsin trong tam giác $ABC$: $AB^{2}=CA^{2}+CB^{2}-2\cdot CA\cdot CB\cdot\cos ${th}^{\circ}=${a}^{2}+${b}^{2}-2\cdot ${a}\cdot ${b}\cdot\cos ${th}^{\circ}=${c*c}$. Suy ra $AB=${c}$ m.`;
+  return {stem:tex`Hai vị trí $A$ và $B$ nằm ở hai phía của một ${noun} (như hình vẽ) nên không đo trực tiếp được khoảng cách $AB$. Từ vị trí $C$, người ta đo được $CA=${a}$ m, $CB=${b}$ m và $\widehat{ACB}=${th}^{\circ}$. Tính khoảng cách $AB$ (đơn vị: mét).`,ans:c,exp:exp,fig:figTri(a,b,th,noun)};
+}
+
+function g34(R){
+  var combos=[['Bắc','Đông'],['Bắc','Tây'],['Nam','Đông'],['Nam','Tây'],['Đông','Bắc'],['Đông','Nam'],['Tây','Bắc'],['Tây','Nam']];
+  var cb=R.pick(combos),tri=R.pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]);
+  var plane=R.chance(.4),k=plane?R.pick([10,20]):1;
+  if(plane&&tri[2]*k>150)k=10;
+  var a=tri[0]*k,b=tri[1]*k,h=tri[2]*k;
+  if(R.chance(.5)){var t=a;a=b;b=t;}
+  var stem,lab;
+  if(plane){
+    stem=tex`Một máy bay bay theo hướng ${cb[0]} với vận tốc ${a} km/h so với không khí. Gió thổi theo hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của máy bay so với mặt đất (đơn vị: km/h).`;
+    lab=['Máy bay','Gió','Thực tế'];
+  }else{
+    stem=tex`Một chiếc thuyền chạy theo hướng ${cb[0]} với vận tốc ${a} km/h so với dòng nước. Dòng nước chảy về hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của thuyền so với bờ (đơn vị: km/h).`;
+    lab=['Thuyền','Dòng nước','Thực tế'];
+  }
+  var exp=tex`Vận tốc thực tế $\vec{v}=\vec{v_1}+\vec{v_2}$ với $\vec{v_1}\perp\vec{v_2}$ (hướng ${cb[0]} và hướng ${cb[1]}), nên $|\vec{v}|=\sqrt{${a}^{2}+${b}^{2}}=${h}$ km/h.`;
+  return {stem:stem,ans:h,exp:exp,fig:figVel(cb[0],a,cb[1],b,lab)};
+}
+
+/* ============ PHẦN 4: Tự luận ============ */
+function ineqSet(op,aPos,L,Rr){
+  var eff=op,flip={le:'ge',lt:'gt',ge:'le',gt:'lt'};
+  if(!aPos)eff=flip[op];
+  if(eff==='le')return '['+L+';'+Rr+']';
+  if(eff==='lt')return '('+L+';'+Rr+')';
+  if(eff==='ge')return tex`(-\infty;${L}]\cup[${Rr};+\infty)`;
+  return tex`(-\infty;${L})\cup(${Rr};+\infty)`;
+}
+function g41(R){
+  var r1=R.int(-3,1),half=R.chance(.6),m,r2s,A2,B2,C2;
+  if(half){
+    m=2*r1+2*R.int(0,4)+1;                       /* m lẻ, m/2 > r1 */
+    A2=2;B2=-(m+2*r1);C2=m*r1;r2s=fr(m,2);
+  }else{
+    var r2=r1+R.int(2,5);A2=1;B2=-(r1+r2);C2=r1*r2;r2s=String(r2);
+  }
+  var neg=R.chance(.35),s=neg?-1:1;
+  var cf=[A2*s,B2*s,C2*s],P1=poly([[cf[0],'x^{2}'],[cf[1],'x'],[cf[2],'']]);
+  var ops=[{k:'le',s:'\\le'},{k:'lt',s:'\\lt'},{k:'ge',s:'\\ge'},{k:'gt',s:'\\gt'}],op=R.pick(ops);
+  var set=ineqSet(op.k,cf[0]>0,String(r1),r2s);
+  var sa=tex`Tam thức $${P1}$ có hai nghiệm $x=${r1}$ và $x=${r2s}$, hệ số $a=${cf[0]}$ ${cf[0]>0?tex`$\gt 0$`:tex`$\lt 0$`}. Xét dấu tam thức, ta được tập nghiệm $S=${set}$.`;
+  /* b) */
+  var h=R.pick([0,1,2,-1]),sv=h+R.int(1,4),tv=h-R.int(1,4);
+  var fb=poly([[2,'x^{2}'],[-(2*h+sv+tv),'x'],[h*h+sv*tv,'']]);
+  var fs=2*sv*sv-(2*h+sv+tv)*sv+h*h+sv*tv;
+  var sb=tex`Điều kiện: $${lin('x',-h)}\ge 0\Leftrightarrow x\ge ${h}$. Bình phương hai vế: $${fb}=(${lin('x',-h)})^{2}\Leftrightarrow ${poly([[1,'x^{2}'],[-(sv+tv),'x'],[sv*tv,'']])}=0\Leftrightarrow x=${sv}$ hoặc $x=${tv}$. Loại $x=${tv}$ vì không thỏa $x\ge ${h}$. Thử lại $x=${sv}$: $\sqrt{${fs}}=${sv-h}=${lin('x',-h).replace('x',sv)}$ (đúng). Vậy phương trình có nghiệm duy nhất $x=${sv}$.`;
+  return {
+    stem:'<b>Câu 1.</b> (1,25 điểm)',
+    parts:[
+      {h:tex`a) Giải bất phương trình $${P1}${op.s}0$. <i>(0,75 điểm)</i>`,sol:sa},
+      {h:tex`b) Giải phương trình $\sqrt{${fb}}=${lin('x',-h)}$. <i>(0,5 điểm)</i>`,sol:sb}
+    ]};
+}
+
+function g42(R){
+  var L=R.shuffle(['A','B','C','D','E','F','M','N','P','Q']).slice(0,4),a=L[0],b=L[1],c=L[2],d=L[3];
+  var v=function(x,y){return V(x+y);};
+  var T=[
+    {claim:tex`${v(a,b)}+${v(c,d)}=${v(a,d)}+${v(c,b)}`,
+     sol:tex`Ta có $${v(a,b)}+${v(c,d)}=(${v(a,d)}+${v(d,b)})+(${v(c,b)}+${v(b,d)})=${v(a,d)}+${v(c,b)}+(${v(d,b)}+${v(b,d)})=${v(a,d)}+${v(c,b)}$ (vì $${v(d,b)}+${v(b,d)}=\vec{0}$). Đẳng thức được chứng minh.`},
+    {claim:tex`${v(a,c)}+${v(b,d)}=${v(a,d)}+${v(b,c)}`,
+     sol:tex`Ta có $${v(a,c)}+${v(b,d)}=(${v(a,d)}+${v(d,c)})+(${v(b,c)}+${v(c,d)})=${v(a,d)}+${v(b,c)}+(${v(d,c)}+${v(c,d)})=${v(a,d)}+${v(b,c)}$ (vì $${v(d,c)}+${v(c,d)}=\vec{0}$). Đẳng thức được chứng minh.`},
+    {claim:tex`${v(a,b)}-${v(c,d)}=${v(a,c)}-${v(b,d)}`,
+     sol:tex`Ta có $${v(a,b)}-${v(c,d)}=${v(a,c)}-${v(b,d)}\Leftrightarrow ${v(a,b)}+${v(b,d)}=${v(a,c)}+${v(c,d)}\Leftrightarrow ${v(a,d)}=${v(a,d)}$ (luôn đúng, theo quy tắc ba điểm). Đẳng thức được chứng minh.`},
+    {claim:tex`${v(a,d)}-${v(a,c)}=${v(b,d)}-${v(b,c)}`,
+     sol:tex`Theo quy tắc hiệu: $${v(a,d)}-${v(a,c)}=${v(c,d)}$ và $${v(b,d)}-${v(b,c)}=${v(c,d)}$. Hai vế cùng bằng $${v(c,d)}$ nên đẳng thức được chứng minh.`}
+  ];
+  var t=R.pick(T);
+  return {stem:'<b>Câu 2.</b> (0,5 điểm)',parts:[{h:tex`Cho bốn điểm $${a}$, $${b}$, $${c}$, $${d}$ bất kì. Chứng minh rằng $${t.claim}$.`,sol:t.sol}]};
+}
+
+function g43(R){
+  var ang=R.pick([45,90,135]),s=R.int(1,3),t=R.int(1,3),u=[s,0],w=ang===45?[t,t]:ang===135?[-t,t]:[0,t];
+  var rot=function(p){return [-p[1],p[0]];},k=R.int(0,3);
+  for(var i=0;i<k;i++){u=rot(u);w=rot(w);}
+  if(R.chance(.5)){u=[-u[0],u[1]];w=[-w[0],w[1]];}
+  var B=[R.int(-3,3),R.int(-3,3)],A=[B[0]+u[0],B[1]+u[1]],C=[B[0]+w[0],B[1]+w[1]];
+  var AB=[B[0]-A[0],B[1]-A[1]],CA=[A[0]-C[0],A[1]-C[1]];
+  var co=R.pick([[1,-2],[2,-1],[1,2],[-1,2],[3,-1],[2,1]]),k1=co[0],k2=co[1];
+  var AM=[k1*AB[0]+k2*CA[0],k1*AB[1]+k2*CA[1]],M=[A[0]+AM[0],A[1]+AM[1]];
+  var term=function(c,vv,first){var a=Math.abs(c),body=(a===1?'':a)+vv;return first?((c<0?'-':'')+body):((c<0?' - ':' + ')+body);};
+  var comb=term(k1,V('AB'),true)+term(k2,V('CA'),false);
+  var BA=u,BC=w,dot=BA[0]*BC[0]+BA[1]*BC[1],lA=Math.hypot(BA[0],BA[1]),lC=Math.hypot(BC[0],BC[1]);
+  var sq=function(x,y){return sqrtStr(x*x+y*y);};
+  var cosS=ang===45?tex`\frac{\sqrt{2}}{2}`:ang===90?'0':tex`-\frac{\sqrt{2}}{2}`;
+  var sa=tex`$${V('AB')}=${pt(AB[0],AB[1])}$, $${V('CA')}=${pt(CA[0],CA[1])}$ nên $${comb}=(${k1}\cdot ${par(AB[0])}${sg(k2).replace(/^ /,' ')}\cdot ${par(CA[0])};${k1}\cdot ${par(AB[1])}${sg(k2)}\cdot ${par(CA[1])})=${pt(AM[0],AM[1])}$. Vì $${V('AM')}=${pt(AM[0],AM[1])}$ nên $M=(${A[0]}+${par(AM[0])};${A[1]}+${par(AM[1])})=${pt(M[0],M[1])}$.`;
+  var sb=tex`$${V('BA')}=${pt(BA[0],BA[1])}$, $${V('BC')}=${pt(BC[0],BC[1])}$. $\cos(${V('BA')};${V('BC')})=\frac{${V('BA')}\cdot ${V('BC')}}{|${V('BA')}|\cdot|${V('BC')}|}=\frac{${dot}}{${sq(BA[0],BA[1])}\cdot ${sq(BC[0],BC[1])}}=${cosS}$. Suy ra góc giữa hai vectơ bằng $${ang}^{\circ}$.`;
+  return {stem:'<b>Câu 3.</b> (1,25 điểm) '+tex`Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A${pt(A[0],A[1])}$, $B${pt(B[0],B[1])}$, $C${pt(C[0],C[1])}$.`,
+    parts:[
+      {h:tex`a) Tìm tọa độ điểm $M$ thỏa mãn $${V('AM')}=${comb}$. <i>(0,5 điểm)</i>`,sol:sa},
+      {h:tex`b) Tính số đo góc giữa cặp vectơ $(${V('BA')};${V('BC')})$. <i>(0,75 điểm)</i>`,sol:sb}
+    ]};
+}
+
+/* ============ Sinh cả đề ============ */
+function genExam(seed){
+  var R=RNG(seed);
+  var G1=[g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12];
+  return {
+    seed:seed,
+    p1:G1.map(function(g){return build(g,R);}),
+    p2:[build(g21,R),build(g22,R)],
+    p3:[build(g31,R),build(g32,R),build(g33,R),build(g34,R)],
+    p4:[build(g41,R),build(g42,R),build(g43,R)]
+  };
+}
+
+/* ============ Giao diện ============ */
+var $=function(s){return document.querySelector(s);};
+var state={seed:0,exam:null,p1:{},p2:{},done:false,left:5400,timer:null};
+var LET='ABCD';
+function typeset(el){
+  if(window.renderMathInElement){
+    try{window.renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}
+  }
+}
+function fmt(x){return (Math.round(x*100)/100).toString().replace('.',',');}
+
+function render(){
+  var ex=state.exam,h='';
+  h+='<section class="part"><h2>PHẦN 1. Trắc nghiệm khách quan <small>(3,0 điểm)</small></h2><p class="note">Mỗi câu có một phương án đúng, 0,25 điểm.</p>';
+  ex.p1.forEach(function(q,i){
+    h+='<article class="q" data-p="1" data-i="'+i+'"><div class="stem"><b>Câu '+(i+1)+'.</b> '+q.stem+'</div>'+(q.fig||'')+'<div class="opts">';
+    q.opts.forEach(function(o,j){h+='<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="lt">'+LET[j]+'</span><span class="ot">$'+o.h+'$</span></button>';});
+    h+='</div><div class="exp" hidden></div></article>';
+  });
+  h+='</section>';
+  h+='<section class="part"><h2>PHẦN 2. Trắc nghiệm đúng – sai <small>(2,0 điểm)</small></h2><p class="note">Ở mỗi ý a), b), c), d) chọn Đúng hoặc Sai. Đúng 1 ý: 0,1 điểm; 2 ý: 0,25; 3 ý: 0,5; cả 4 ý: 1,0 điểm.</p>';
+  ex.p2.forEach(function(q,i){
+    h+='<article class="q" data-p="2" data-i="'+i+'"><div class="stem"><b>Câu '+(i+1)+'.</b> '+q.stem+'</div>';
+    q.stmts.forEach(function(s,j){
+      h+='<div class="stm" data-i="'+i+'" data-j="'+j+'"><div class="tx"><b>'+'abcd'[j]+')</b> '+s.h+'</div><div class="tf"><button type="button" class="tfb" data-v="1">Đúng</button><button type="button" class="tfb" data-v="0">Sai</button></div><div class="exp" hidden style="flex-basis:100%"></div></div>';
+    });
+    h+='</article>';
+  });
+  h+='</section>';
+  h+='<section class="part"><h2>PHẦN 3. Trả lời ngắn <small>(2,0 điểm)</small></h2><p class="note">Mỗi câu 0,5 điểm. Nhập số (có thể dùng dấu phẩy hoặc dấu chấm thập phân).</p>';
+  ex.p3.forEach(function(q,i){
+    h+='<article class="q" data-p="3" data-i="'+i+'"><div class="stem"><b>Câu '+(i+1)+'.</b> '+q.stem+'</div>'+(q.fig||'')+'<div class="ans"><label for="a3_'+i+'">Đáp số:</label><input id="a3_'+i+'" type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'"></div><div class="exp" hidden></div></article>';
+  });
+  h+='</section>';
+  h+='<section class="part"><h2>PHẦN 4. Tự luận <small>(3,0 điểm)</small></h2><p class="note">Làm ra giấy. Sau khi bấm “Nộp bài và chấm”, hướng dẫn giải sẽ mở để bạn đối chiếu và tự chấm.</p>';
+  ex.p4.forEach(function(q){
+    h+='<article class="q"><div class="stem">'+q.stem+'</div>';
+    q.parts.forEach(function(p){h+='<div class="sp"><div>'+p.h+'</div><p class="lock">🔒 Hướng dẫn giải sẽ mở sau khi bạn nộp bài.</p><details class="sol" hidden><summary>Xem hướng dẫn giải</summary><div class="body">'+p.sol+'</div></details></div>';});
+    h+='</article>';
+  });
+  h+='</section>';
+  $('#exam').innerHTML=h;
+  $('#result').className='result';$('#result').innerHTML='';
+  $('#code').textContent=state.seed;
+  $('#submitBtn').disabled=false;$('#submitBtn').textContent='Nộp bài và chấm';
+  typeset(document.getElementById('exam'));
+}
+
+function updTimer(){
+  var m=Math.floor(state.left/60),s=state.left%60;
+  $('#timer').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function startTimer(){
+  clearInterval(state.timer);state.left=5400;updTimer();
+  state.timer=setInterval(function(){
+    if(state.done){clearInterval(state.timer);return;}
+    if(state.left>0){state.left--;updTimer();}
+    else{$('#timer').textContent='Hết giờ';}
+  },1000);
+}
+
+function readStats(){try{return JSON.parse(localStorage.getItem('hk1t10')||'{}');}catch(e){return {};}}
+function saveStats(sc){
+  try{
+    var d=new Date().toISOString().slice(0,10),s=readStats();
+    if(s.date!==d){s.date=d;s.today=0;}
+    s.today=(s.today||0)+1;s.total=(s.total||0)+1;s.best=Math.max(s.best||0,sc);
+    localStorage.setItem('hk1t10',JSON.stringify(s));showStats();
+  }catch(e){}
+}
+function showStats(){
+  var s=readStats(),d=new Date().toISOString().slice(0,10),t=(s.date===d)?(s.today||0):0;
+  $('#sub').textContent='Mỗi lần vào là một đề mới, đúng cấu trúc đề kiểm tra'+(s.total?' · Hôm nay bạn đã làm '+t+' đề, tổng '+s.total+' đề, điểm tự chấm cao nhất '+fmt(s.best||0)+'/7':'');
+}
+
+function parseNum(s){
+  s=String(s||'').trim().replace(/\s+/g,'').replace(',','.');
+  if(!s)return NaN;
+  if(s.indexOf('/')>0){var p=s.split('/');return parseFloat(p[0])/parseFloat(p[1]);}
+  return Number(s);
+}
+
+function grade(){
+  if(state.done)return;
+  state.done=true;
+  var ex=state.exam,s1=0,s2=0,s3=0,c1=0,c3=0,c2=[];
+  /* Phần 1 */
+  ex.p1.forEach(function(q,i){
+    var art=document.querySelector('.q[data-p="1"][data-i="'+i+'"]'),sel=state.p1[i],ci=q.opts.findIndex(function(o){return o.ok;});
+    art.querySelectorAll('.opt').forEach(function(b,j){b.disabled=true;if(j===ci)b.classList.add('right');else if(j===sel)b.classList.add('wrong');});
+    var ok=sel===ci;if(ok){s1+=0.25;c1++;}
+    var e=art.querySelector('.exp');e.hidden=false;e.className='exp '+(ok?'ok':'bad');
+    e.innerHTML='<span class="verdict">'+(ok?'Chính xác.':(sel==null?'Chưa trả lời.':'Chưa đúng.'))+' Đáp án: '+LET[ci]+'.</span> '+q.explain;
+  });
+  /* Phần 2 */
+  ex.p2.forEach(function(q,i){
+    var k=0;
+    q.stmts.forEach(function(s,j){
+      var row=document.querySelector('.stm[data-i="'+i+'"][data-j="'+j+'"]'),pick=state.p2[i+'_'+j];
+      row.querySelectorAll('.tfb').forEach(function(b){
+        b.disabled=true;var v=b.getAttribute('data-v')==='1';
+        if(v===s.truth)b.classList.add('right');else if(pick!==undefined&&v===pick)b.classList.add('wrong');
+      });
+      var ok=pick===s.truth;if(ok)k++;
+      var e=row.querySelector('.exp');e.hidden=false;e.className='exp '+(ok?'ok':'bad');
+      e.innerHTML='<span class="verdict">'+(ok?'Chính xác.':(pick===undefined?'Chưa chọn.':'Chưa đúng.'))+' Ý này '+(s.truth?'ĐÚNG':'SAI')+'.</span> '+s.exp;
+    });
+    var pts=[0,0.1,0.25,0.5,1][k];s2+=pts;c2.push(k);
+  });
+  /* Phần 3 */
+  ex.p3.forEach(function(q,i){
+    var art=document.querySelector('.q[data-p="3"][data-i="'+i+'"]'),inp=art.querySelector('input');
+    var v=parseNum(inp.value),ok=!isNaN(v)&&Math.abs(v-q.ans)<0.005;
+    inp.disabled=true;inp.classList.add(ok?'right':'wrong');
+    if(ok){s3+=0.5;c3++;}
+    var e=art.querySelector('.exp');e.hidden=false;e.className='exp '+(ok?'ok':'bad');
+    e.innerHTML='<span class="verdict">'+(ok?'Chính xác.':(inp.value.trim()===''?'Chưa trả lời.':'Chưa đúng.'))+' Đáp số: '+String(q.ans).replace('.',',')+'.</span> '+q.exp;
+  });
+  document.querySelectorAll('.lock').forEach(function(e){e.hidden=true;});
+  document.querySelectorAll('details.sol').forEach(function(e){e.hidden=false;});
+  var tot=s1+s2+s3;
+  var r=$('#result');r.className='result show';
+  r.innerHTML='<h3>Kết quả tự chấm (Phần 1–3)</h3><div class="big">'+fmt(tot)+' / 7 điểm</div>'
+   +'<table><tr><th>Phần</th><th>Số câu / ý đúng</th><th>Điểm</th></tr>'
+   +'<tr><td>1. Trắc nghiệm</td><td>'+c1+'/12</td><td>'+fmt(s1)+' / 3</td></tr>'
+   +'<tr><td>2. Đúng – Sai</td><td>'+c2.map(function(k){return k+'/4';}).join(' và ')+'</td><td>'+fmt(s2)+' / 2</td></tr>'
+   +'<tr><td>3. Trả lời ngắn</td><td>'+c3+'/4</td><td>'+fmt(s3)+' / 2</td></tr></table>'
+   +'<p style="margin:4px 0 0">Phần 4 (3 điểm): hướng dẫn giải đã mở ở cuối trang, hãy đối chiếu rồi tự chấm. Bấm <b>Đề mới</b> để luyện tiếp.</p>';
+  $('#submitBtn').disabled=true;$('#submitBtn').textContent='Đã nộp bài';
+  saveStats(tot);
+  typeset(document.body);
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function setSeed(seed,push){
+  state.seed=seed;state.exam=genExam(seed);state.p1={};state.p2={};state.done=false;
+  try{history.replaceState(null,'','?de='+seed);}catch(e){}
+  render();startTimer();
+  if(push)window.scrollTo({top:0,behavior:'smooth'});
+}
+function randSeed(){return Math.floor(100000+Math.random()*900000);}
+
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('button,summary');if(!t)return;
+  if(t.classList.contains('opt')&&!state.done){
+    var i=+t.getAttribute('data-i'),j=+t.getAttribute('data-j');state.p1[i]=j;
+    t.parentNode.querySelectorAll('.opt').forEach(function(b){b.classList.toggle('sel',b===t);});
+  }else if(t.classList.contains('tfb')&&!state.done){
+    var row=t.closest('.stm'),key=row.getAttribute('data-i')+'_'+row.getAttribute('data-j');
+    state.p2[key]=t.getAttribute('data-v')==='1';
+    row.querySelectorAll('.tfb').forEach(function(b){b.classList.toggle('sel',b===t);});
+  }
+});
+$('#submitBtn').addEventListener('click',grade);
+$('#newBtn').addEventListener('click',function(){setSeed(randSeed(),true);});
+$('#copyBtn').addEventListener('click',function(){
+  var b=$('#copyBtn'),url=location.href;
+  function done(){var o=b.textContent;b.textContent='Đã sao chép';setTimeout(function(){b.textContent=o;},1500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt('Sao chép liên kết đề:',url);});}
+  else{window.prompt('Sao chép liên kết đề:',url);}
+});
+
+window.HK1={genExam:genExam,RNG:RNG};
+var q=parseInt(new URLSearchParams(location.search).get('de'),10);
+showStats();
+setSeed(isFinite(q)&&q>0?q:randSeed(),false);
+window.addEventListener('load',function(){typeset(document.body);});
+})();
+</script>
+</body>
+</html>
