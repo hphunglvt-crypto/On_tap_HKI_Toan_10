@@ -825,7 +825,7 @@ window.addEventListener('blur',goAway);
 window.addEventListener('focus',comeBack);
 function loadStudent(){try{student=JSON.parse(localStorage.getItem('hk1t10_student')||'null');}catch(e){student=null;}}
 function sendLog(ev,extra){
-  var rec={time:new Date().toISOString(),name:student.name,cls:student.cls,event:ev,seed:state.seed};
+  var rec={attempt:state.attempt,time:new Date().toISOString(),name:student.name,cls:student.cls,event:ev,seed:state.seed};
   for(var k in extra)rec[k]=extra[k];
   try{var h=JSON.parse(localStorage.getItem('hk1t10_log')||'[]');h.push(rec);localStorage.setItem('hk1t10_log',JSON.stringify(h.slice(-200)));}catch(e){}
   if(!LOG_URL)return;
@@ -839,6 +839,7 @@ function openGate(){
 function setSeed(seed,push){
   state.seed=seed;state.exam=genExam(seed);state.p1={};state.p2={};state.done=false;
   try{history.replaceState(null,'','?de='+seed);}catch(e){}
+  state.attempt=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   away={on:false,since:0,n:0,sec:0};showAway();
   render();startTimer();sendLog('start',{});
   if(push)window.scrollTo({top:0,behavior:'smooth'});
