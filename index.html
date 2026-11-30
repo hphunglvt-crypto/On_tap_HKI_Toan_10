@@ -81,6 +81,19 @@ details.sol .body{margin-top:6px;padding:10px 12px;background:#f7f9fc;border-lef
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:10}
 .bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0}
 .bar .hint{font-size:13px;color:var(--mute)}
+#gate{position:fixed;inset:0;background:rgba(20,30,50,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#gate[hidden]{display:none}
+.gbox{background:#fff;border-radius:14px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.gbox h2{margin:0 0 4px;font-size:20px}
+.gbox p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.gbox label{display:block;font-weight:600;margin:10px 0 4px}
+.gbox input{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px}
+.gbox input:focus{outline:2px solid #b9d0f5;border-color:var(--brand)}
+.gbox .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.gbox .btn{width:100%;margin-top:6px;padding:11px}
+.who{font-size:13px}
+.hist{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.hist td,.hist th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
 .katex{font-size:1.05em}
 </style>
@@ -89,6 +102,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
 <header class="top"><div class="wrap">
   <div><h1>Luyện đề Học kì 1 – Toán 10</h1><p class="sub" id="sub">Mỗi lần vào là một đề mới, đúng cấu trúc đề kiểm tra</p></div>
   <div class="tools">
+    <span class="chip who">👤 <b id="who"></b> <a href="#" id="chg">đổi</a></span>
     <span class="chip">Mã đề: <b id="code"></b></span>
     <span class="chip">Còn lại: <b id="timer">90:00</b></span>
     <button class="btn ghost" id="copyBtn" type="button">Sao chép liên kết đề</button>
@@ -101,6 +115,15 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
   <div id="exam"></div>
 </main>
 
+<div id="gate"><form class="gbox" id="gform">
+  <h2>Luyện đề Học kì 1 – Toán 10</h2>
+  <p>Nhập thông tin để bắt đầu. Kết quả làm bài sẽ được gửi cho giáo viên.</p>
+  <label for="gname">Họ và tên</label><input id="gname" autocomplete="name" maxlength="60">
+  <label for="gclass">Lớp</label><input id="gclass" placeholder="VD: 10A3" maxlength="12" autocomplete="off">
+  <div class="err" id="gerr"></div>
+  <button class="btn" type="submit">Bắt đầu làm bài</button>
+</form></div>
+
 <div class="bar"><div class="wrap">
   <span class="hint" id="hint">Phần 1–3 được chấm tự động; Phần 4 tự đối chiếu hướng dẫn.</span>
   <button class="btn" id="submitBtn" type="button">Nộp bài và chấm</button>
@@ -111,6 +134,9 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
 (function(){
 'use strict';
 var tex=String.raw;
+/* >>> Giáo viên dán địa chỉ Web app của Google Apps Script vào đây (xem file HUONG_DAN.md). Để trống = không gửi nhật ký. */
+var LOG_URL='https://script.google.com/macros/s/AKfycbxJB1_UMxwOaJGnT3iqEitvT8X9n0YkK6liarZ-hXl92ymULjGn5zSe0S1ErfiHxM0msg/exec';
+
 
 /* ============ Ngẫu nhiên có hạt giống ============ */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -783,14 +809,29 @@ function grade(){
    +'<p style="margin:4px 0 0">Phần 4 (3 điểm): hướng dẫn giải đã mở ở cuối trang, hãy đối chiếu rồi tự chấm. Bấm <b>Đề mới</b> để luyện tiếp.</p>';
   $('#submitBtn').disabled=true;$('#submitBtn').textContent='Đã nộp bài';
   saveStats(tot);
+  sendLog('submit',{p1:s1,p2:s2,p3:s3,total:tot,correct1:c1,correct2:c2.join('+'),correct3:c3,seconds:5400-state.left});
   typeset(document.body);
   r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
+var student=null;
+function loadStudent(){try{student=JSON.parse(localStorage.getItem('hk1t10_student')||'null');}catch(e){student=null;}}
+function sendLog(ev,extra){
+  var rec={time:new Date().toISOString(),name:student.name,cls:student.cls,event:ev,seed:state.seed};
+  for(var k in extra)rec[k]=extra[k];
+  try{var h=JSON.parse(localStorage.getItem('hk1t10_log')||'[]');h.push(rec);localStorage.setItem('hk1t10_log',JSON.stringify(h.slice(-200)));}catch(e){}
+  if(!LOG_URL)return;
+  try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec),keepalive:true});}catch(e){}
+}
+function showWho(){$('#who').textContent=student?student.name+' – '+student.cls:'';}
+function openGate(){
+  $('#gname').value=student?student.name:'';$('#gclass').value=student?student.cls:'';$('#gerr').textContent='';
+  $('#gate').hidden=false;setTimeout(function(){$('#gname').focus();},50);
+}
 function setSeed(seed,push){
   state.seed=seed;state.exam=genExam(seed);state.p1={};state.p2={};state.done=false;
   try{history.replaceState(null,'','?de='+seed);}catch(e){}
-  render();startTimer();
+  render();startTimer();sendLog('start',{});
   if(push)window.scrollTo({top:0,behavior:'smooth'});
 }
 function randSeed(){return Math.floor(100000+Math.random()*900000);}
@@ -816,9 +857,21 @@ $('#copyBtn').addEventListener('click',function(){
 });
 
 window.HK1={genExam:genExam,RNG:RNG};
-var q=parseInt(new URLSearchParams(location.search).get('de'),10);
-showStats();
-setSeed(isFinite(q)&&q>0?q:randSeed(),false);
+var qs=parseInt(new URLSearchParams(location.search).get('de'),10);
+var startSeed=(isFinite(qs)&&qs>0)?qs:randSeed();
+loadStudent();showStats();
+$('#gform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=$('#gname').value.trim().replace(/\s+/g,' '),c=$('#gclass').value.trim().toUpperCase().replace(/\s+/g,'');
+  if(n.length<2||!c){$('#gerr').textContent='Vui lòng nhập đầy đủ họ tên và lớp.';return;}
+  var changed=!student||student.name!==n||student.cls!==c;
+  student={name:n,cls:c};
+  try{localStorage.setItem('hk1t10_student',JSON.stringify(student));}catch(x){}
+  $('#gate').hidden=true;showWho();
+  if(changed||!state.exam)setSeed(state.exam?randSeed():startSeed,false);
+});
+$('#chg').addEventListener('click',function(e){e.preventDefault();openGate();});
+openGate();
 window.addEventListener('load',function(){typeset(document.body);});
 })();
 </script>
