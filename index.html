@@ -104,6 +104,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
   <div class="tools">
     <span class="chip who">👤 <b id="who"></b> <a href="#" id="chg">đổi</a></span>
     <span class="chip">Mã đề: <b id="code"></b></span>
+    <span class="chip">Rời trang: <b id="away">0</b></span>
     <span class="chip">Còn lại: <b id="timer">90:00</b></span>
     <button class="btn ghost" id="copyBtn" type="button">Sao chép liên kết đề</button>
     <button class="btn" id="newBtn" type="button">Đề mới</button>
@@ -117,7 +118,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
 
 <div id="gate"><form class="gbox" id="gform">
   <h2>Luyện đề Học kì 1 – Toán 10</h2>
-  <p>Nhập thông tin để bắt đầu. Kết quả làm bài sẽ được gửi cho giáo viên.</p>
+  <p>Nhập thông tin để bắt đầu. Kết quả làm bài và số lần rời trang sẽ được gửi cho giáo viên.</p>
   <label for="gname">Họ và tên</label><input id="gname" autocomplete="name" maxlength="60">
   <label for="gclass">Lớp</label><input id="gclass" placeholder="VD: 10A3" maxlength="12" autocomplete="off">
   <div class="err" id="gerr"></div>
@@ -809,12 +810,19 @@ function grade(){
    +'<p style="margin:4px 0 0">Phần 4 (3 điểm): hướng dẫn giải đã mở ở cuối trang, hãy đối chiếu rồi tự chấm. Bấm <b>Đề mới</b> để luyện tiếp.</p>';
   $('#submitBtn').disabled=true;$('#submitBtn').textContent='Đã nộp bài';
   saveStats(tot);
-  sendLog('submit',{p1:s1,p2:s2,p3:s3,total:tot,correct1:c1,correct2:c2.join('+'),correct3:c3,seconds:5400-state.left});
+  sendLog('submit',{p1:s1,p2:s2,p3:s3,total:tot,correct1:c1,correct2:c2.join('+'),correct3:c3,seconds:5400-state.left,leaves:away.n,awaySec:away.sec+(away.on?Math.round((Date.now()-away.since)/1000):0)});
   typeset(document.body);
   r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 var student=null;
+var away={on:false,since:0,n:0,sec:0};
+function goAway(){if(state.done||!state.exam||away.on||!$('#gate').hidden)return;away.on=true;away.since=Date.now();away.n++;showAway();}
+function comeBack(){if(!away.on)return;away.on=false;away.sec+=Math.round((Date.now()-away.since)/1000);showAway();}
+function showAway(){var e=$('#away');if(e)e.textContent=away.n;}
+document.addEventListener('visibilitychange',function(){if(document.hidden)goAway();else if(document.hasFocus())comeBack();});
+window.addEventListener('blur',goAway);
+window.addEventListener('focus',comeBack);
 function loadStudent(){try{student=JSON.parse(localStorage.getItem('hk1t10_student')||'null');}catch(e){student=null;}}
 function sendLog(ev,extra){
   var rec={time:new Date().toISOString(),name:student.name,cls:student.cls,event:ev,seed:state.seed};
@@ -831,6 +839,7 @@ function openGate(){
 function setSeed(seed,push){
   state.seed=seed;state.exam=genExam(seed);state.p1={};state.p2={};state.done=false;
   try{history.replaceState(null,'','?de='+seed);}catch(e){}
+  away={on:false,since:0,n:0,sec:0};showAway();
   render();startTimer();sendLog('start',{});
   if(push)window.scrollTo({top:0,behavior:'smooth'});
 }
