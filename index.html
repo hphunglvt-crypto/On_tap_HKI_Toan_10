@@ -564,13 +564,101 @@ function g32(R){
   return {stem:tex`Tập nghiệm của bất phương trình $${f}\ge 0$ có dạng $[a;b]$. Tính giá trị $P=${co(u,'b')}-${co(v,'a')}$.`,ans:ans,exp:exp,unit:''};
 }
 
-function g33(R){
+function g33a(R){
   var tab=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[5,16,19,120],[7,8,13,120],[11,24,31,120]];
   var t=R.pick(tab),a=t[0]*10,b=t[1]*10,c=t[2]*10,th=t[3];
   if(R.chance(.5)){var tmp=a;a=b;b=tmp;}
   var noun=R.pick(['hồ nước','ngọn đồi']);
   var exp=tex`Áp dụng định lí côsin trong tam giác $ABC$: $AB^{2}=CA^{2}+CB^{2}-2\cdot CA\cdot CB\cdot\cos ${th}^{\circ}=${a}^{2}+${b}^{2}-2\cdot ${a}\cdot ${b}\cdot\cos ${th}^{\circ}=${c*c}$. Suy ra $AB=${c}$ m.`;
   return {stem:tex`Hai vị trí $A$ và $B$ nằm ở hai phía của một ${noun} (như hình vẽ) nên không đo trực tiếp được khoảng cách $AB$. Từ vị trí $C$, người ta đo được $CA=${a}$ m, $CB=${b}$ m và $\widehat{ACB}=${th}^{\circ}$. Tính khoảng cách $AB$ (đơn vị: mét).`,ans:c,exp:exp,fig:figTri(a,b,th,noun)};
+}
+
+/* Hình tam giác tổng quát từ ba cạnh (a=BC, b=CA, c=AB); lab: nhãn cạnh a,b,c và góc A,B,C */
+function figSides(a,b,c,lab,aria){
+  var W=520,H=290,m=52;
+  var Cp=[0,0],Bp=[a,0],ax=(b*b+a*a-c*c)/(2*a),ay=Math.sqrt(Math.max(b*b-ax*ax,0.0001)),Ap=[ax,ay];
+  var minX=Math.min(0,ax,a),maxX=Math.max(0,ax,a);
+  var sc=Math.min((W-2*m-60)/(maxX-minX),(H-2*m)/ay);
+  var ox=(W-(maxX-minX)*sc)/2-minX*sc,oy=H-m;
+  function P(q){return [ox+q[0]*sc,oy-q[1]*sc];}
+  var C=P(Cp),B=P(Bp),A=P(Ap),g=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  function out(q,d){var dx=q[0]-g[0],dy=q[1]-g[1],l=Math.hypot(dx,dy)||1;return [q[0]+dx/l*d,q[1]+dy/l*d];}
+  function inn(q,d){return out(q,-d);}
+  var ff='font-family="system-ui,sans-serif"';
+  var s='<svg class="fig" width="500" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">';
+  s+='<polygon points="'+[A,B,C].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'" fill="#eaf1fb" stroke="#555" stroke-width="1.8"/>';
+  function sideLab(q1,q2,t,bold){
+    if(!t)return '';var mid=[(q1[0]+q2[0])/2,(q1[1]+q2[1])/2],o=out(mid,22);
+    var an=Math.abs(o[0]-mid[0])<8?'middle':(o[0]>mid[0]?'start':'end');
+    return '<text x="'+o[0].toFixed(1)+'" y="'+(o[1]+5).toFixed(1)+'" text-anchor="'+an+'" font-size="14" '+(bold?'font-weight="700" fill="#1f5fbf" ':'')+ff+'>'+t+'</text>';
+  }
+  s+=sideLab(B,C,lab.a,/\?/.test(lab.a||''))+sideLab(C,A,lab.b,/\?/.test(lab.b||''))+sideLab(A,B,lab.c,/\?/.test(lab.c||''));
+  [[A,'A',lab.A],[B,'B',lab.B],[C,'C',lab.C]].forEach(function(e){
+    var o=out(e[0],17),n=inn(e[0],30);
+    s+='<circle cx="'+e[0][0].toFixed(1)+'" cy="'+e[0][1].toFixed(1)+'" r="4" fill="#111"/><text x="'+o[0].toFixed(1)+'" y="'+(o[1]+6).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" font-style="italic" font-family="Times New Roman,serif">'+e[1]+'</text>';
+    if(e[2])s+='<text x="'+n[0].toFixed(1)+'" y="'+(n[1]+5).toFixed(1)+'" text-anchor="middle" font-size="13" '+(/\?/.test(e[2])?'font-weight="700" fill="#1f5fbf" ':'')+ff+'>'+e[2]+'</text>';
+  });
+  return s+'</svg>';
+}
+
+/* Hình đo chiều cao: A, B thẳng hàng với chân H, góc nâng α tại A, β tại B */
+function figTower(d,al,be,noun){
+  var W=520,H=270,gy=215,ra=Math.PI/180;
+  var h=d/(1/Math.tan(al*ra)-1/Math.tan(be*ra)),xa=h/Math.tan(al*ra),xb=h/Math.tan(be*ra);
+  var sc=Math.min(330/xa,170/h),x0=40;
+  var A=[x0,gy],Bp=[x0+(xa-xb)*sc,gy],Hp=[x0+xa*sc,gy],T=[Hp[0],gy-h*sc];
+  var ff='font-family="system-ui,sans-serif"';
+  var s='<svg class="fig" width="500" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Đo chiều cao '+noun+' từ hai điểm A, B">';
+  s+='<line x1="10" y1="'+gy+'" x2="500" y2="'+gy+'" stroke="#8a7a55" stroke-width="2"/>';
+  s+='<line x1="'+T[0].toFixed(1)+'" y1="'+T[1].toFixed(1)+'" x2="'+Hp[0].toFixed(1)+'" y2="'+gy+'" stroke="#444" stroke-width="3.5"/>';
+  s+='<line x1="'+A[0]+'" y1="'+gy+'" x2="'+T[0].toFixed(1)+'" y2="'+T[1].toFixed(1)+'" stroke="#1f6fd1" stroke-width="1.6" stroke-dasharray="6 4"/>';
+  s+='<line x1="'+Bp[0].toFixed(1)+'" y1="'+gy+'" x2="'+T[0].toFixed(1)+'" y2="'+T[1].toFixed(1)+'" stroke="#1f6fd1" stroke-width="1.6" stroke-dasharray="6 4"/>';
+  [[A,'A'],[Bp,'B'],[Hp,'H']].forEach(function(e){s+='<circle cx="'+e[0][0].toFixed(1)+'" cy="'+gy+'" r="4" fill="#111"/><text x="'+e[0][0].toFixed(1)+'" y="'+(gy+24)+'" text-anchor="middle" font-size="18" font-weight="700" font-style="italic" font-family="Times New Roman,serif">'+e[1]+'</text>';});
+  s+='<text x="'+(T[0]+10).toFixed(1)+'" y="'+(T[1]+6).toFixed(1)+'" font-size="18" font-weight="700" font-style="italic" font-family="Times New Roman,serif">C</text>';
+  s+='<text x="'+(A[0]+34)+'" y="'+(gy-6)+'" font-size="14" '+ff+'>'+al+'°</text><text x="'+(Bp[0]+30).toFixed(1)+'" y="'+(gy-6)+'" font-size="14" '+ff+'>'+be+'°</text>';
+  s+='<text x="'+((A[0]+Bp[0])/2).toFixed(1)+'" y="'+(gy+46)+'" text-anchor="middle" font-size="14" '+ff+'>AB = '+d+' m</text>';
+  s+='<text x="'+(Hp[0]+16).toFixed(1)+'" y="'+(gy-h*sc/2).toFixed(1)+'" font-size="14" font-weight="700" fill="#1f5fbf" '+ff+'>CH = ?</text>';
+  return s+'</svg>';
+}
+
+function g33b(R){ /* định lí sin */
+  var al=R.int(40,80),ga=R.int(40,80);if(al+ga>150)throw new Error('g33b');
+  var be=180-al-ga,rad=Math.PI/180,d=R.pick([40,50,60,80,100,120,150,200]);
+  var x=d*Math.sin(ga*rad)/Math.sin(be*rad),r=Math.round(x);
+  if(Math.abs(x-r)>0.44)throw new Error('g33b round');
+  var stem=tex`Để đo khoảng cách giữa hai vị trí $A$ và $B$ ở hai bờ một khúc sông, người ta chọn thêm vị trí $C$ cùng bờ với $A$ sao cho $AC=${d}$ m, rồi đo được $\widehat{BAC}=${al}^{\circ}$ và $\widehat{ACB}=${ga}^{\circ}$ (như hình vẽ). Tính khoảng cách $AB$ (đơn vị: mét, làm tròn đến hàng đơn vị).`;
+  var exp=tex`$\widehat{ABC}=180^{\circ}-${al}^{\circ}-${ga}^{\circ}=${be}^{\circ}$. Theo định lí sin: $\dfrac{AB}{\sin C}=\dfrac{AC}{\sin B}$, suy ra $AB=\dfrac{${d}\cdot\sin ${ga}^{\circ}}{\sin ${be}^{\circ}}\approx ${N(x)}$. Làm tròn: $AB\approx ${r}$ m.`;
+  var sidea=Math.sin(al*rad)*d/Math.sin(be*rad);
+  return {stem:stem,ans:r,exp:exp,fig:figSides(sidea,d,x,{b:'AC = '+d+' m',c:'AB = ?',A:al+'°',C:ga+'°'},'Tam giác ABC với AC, hai góc A và C đã biết')};
+}
+function g33c(R){ /* chiều cao qua hai góc nâng */
+  var be=R.int(45,70),al=R.int(25,be-8),rad=Math.PI/180,d=R.pick([20,25,30,40,50,60]);
+  var h=d/(1/Math.tan(al*rad)-1/Math.tan(be*rad)),r=Math.round(h);
+  if(Math.abs(h-r)>0.44||h>200)throw new Error('g33c');
+  var noun=R.pick(['ngọn tháp','cột cờ','tòa nhà','ngọn hải đăng']);
+  var stem=tex`Để đo chiều cao $CH$ của một ${noun}, người ta chọn hai điểm $A$, $B$ trên mặt đất thẳng hàng với chân $H$ của ${noun} sao cho $AB=${d}$ m. Từ $A$ và $B$ nhìn đỉnh $C$ dưới các góc nâng lần lượt là $${al}^{\circ}$ và $${be}^{\circ}$ (như hình vẽ). Tính chiều cao $CH$ (đơn vị: mét, làm tròn đến hàng đơn vị).`;
+  var exp=tex`Trong tam giác $ABC$: $\widehat{A}=${al}^{\circ}$, $\widehat{ABC}=180^{\circ}-${be}^{\circ}$, nên $\widehat{ACB}=${be}^{\circ}-${al}^{\circ}=${be-al}^{\circ}$. Theo định lí sin: $\dfrac{BC}{\sin A}=\dfrac{AB}{\sin C}$ suy ra $BC=\dfrac{${d}\cdot\sin ${al}^{\circ}}{\sin ${be-al}^{\circ}}$. Trong tam giác vuông $BHC$: $CH=BC\cdot\sin ${be}^{\circ}=\dfrac{${d}\cdot\sin ${al}^{\circ}\cdot\sin ${be}^{\circ}}{\sin ${be-al}^{\circ}}\approx ${N(h)}$. Làm tròn: $CH\approx ${r}$ m.`;
+  return {stem:stem,ans:r,exp:exp,fig:figTower(d,al,be,noun)};
+}
+function g33d(R){ /* Heron / diện tích */
+  var T=[[13,14,15],[9,10,17],[10,17,21],[17,25,26],[8,15,17],[7,24,25],[20,21,29],[13,20,21]];
+  var t=R.pick(T),k=R.pick([1,2,3]),a=t[0]*k,b=t[1]*k,c=t[2]*k,p=(a+b+c)/2,S=Math.round(Math.sqrt(p*(p-a)*(p-b)*(p-c)));
+  var perm=R.shuffle([a,b,c]);a=perm[0];b=perm[1];c=perm[2];
+  var stem=tex`Một mảnh vườn có dạng tam giác $ABC$ với $BC=${a}$ m, $CA=${b}$ m và $AB=${c}$ m (như hình vẽ). Tính diện tích mảnh vườn (đơn vị: mét vuông).`;
+  var exp=tex`Nửa chu vi $p=\dfrac{${a}+${b}+${c}}{2}=${p}$. Theo công thức Heron: $S=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{${p}\cdot ${p-a}\cdot ${p-b}\cdot ${p-c}}=${S}$ $\text{m}^{2}$.`;
+  return {stem:stem,ans:S,exp:exp,fig:figSides(a,b,c,{a:'BC = '+a+' m',b:'CA = '+b+' m',c:'AB = '+c+' m'},'Mảnh vườn hình tam giác ABC với ba cạnh đã biết')};
+}
+function g33e(R){ /* tìm góc khi biết ba cạnh */
+  var tab=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[5,16,19,120],[7,8,13,120],[11,24,31,120]];
+  var t=R.pick(tab),a=t[0]*10,b=t[1]*10,c=t[2]*10,th=t[3];
+  var sx=R.chance(.5)?[a,b]:[b,a];a=sx[0];b=sx[1];
+  var stem=tex`Ba cây $A$, $B$, $C$ trong công viên tạo thành một tam giác với $CA=${a}$ m, $CB=${b}$ m và $AB=${c}$ m (như hình vẽ). Tính số đo góc $\widehat{ACB}$ (đơn vị: độ).`;
+  var exp=tex`Theo hệ quả của định lí côsin: $\cos C=\dfrac{CA^{2}+CB^{2}-AB^{2}}{2\cdot CA\cdot CB}=\dfrac{${a}^{2}+${b}^{2}-${c}^{2}}{2\cdot ${a}\cdot ${b}}=${th===60?tex`\dfrac{1}{2}`:tex`-\dfrac{1}{2}`}$. Vậy $\widehat{ACB}=${th}^{\circ}$.`;
+  return {stem:stem,ans:th,exp:exp,fig:figSides(b,a,c,{a:'CB = '+b+' m',b:'CA = '+a+' m',c:'AB = '+c+' m',C:'?'},'Tam giác ABC biết ba cạnh, cần tìm góc C')};
+}
+function g33(R){
+  var f=R.pick([g33a,g33b,g33c,g33d,g33e]);
+  return f(R);
 }
 
 function g34(R){
