@@ -565,12 +565,19 @@ function g32(R){
 }
 
 function g33a(R){
-  var tab=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[5,16,19,120],[7,8,13,120],[11,24,31,120]];
-  var t=R.pick(tab),a=t[0]*10,b=t[1]*10,c=t[2]*10,th=t[3];
-  if(R.chance(.5)){var tmp=a;a=b;b=tmp;}
-  var noun=R.pick(['hồ nước','ngọn đồi']);
-  var exp=tex`Áp dụng định lí côsin trong tam giác $ABC$: $AB^{2}=CA^{2}+CB^{2}-2\cdot CA\cdot CB\cdot\cos ${th}^{\circ}=${a}^{2}+${b}^{2}-2\cdot ${a}\cdot ${b}\cdot\cos ${th}^{\circ}=${c*c}$. Suy ra $AB=${c}$ m.`;
-  return {stem:tex`Hai vị trí $A$ và $B$ nằm ở hai phía của một ${noun} (như hình vẽ) nên không đo trực tiếp được khoảng cách $AB$. Từ vị trí $C$, người ta đo được $CA=${a}$ m, $CB=${b}$ m và $\widehat{ACB}=${th}^{\circ}$. Tính khoảng cách $AB$ (đơn vị: mét).`,ans:c,exp:exp,fig:figTri(a,b,th,noun)};
+  var noun=R.pick(['hồ nước','ngọn đồi']),a,b,c,th,approx=R.chance(.5),exp,x,rad=Math.PI/180;
+  if(!approx){
+    var tab=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[5,16,19,120],[7,8,13,120],[11,24,31,120]];
+    var t=R.pick(tab);a=t[0]*10;b=t[1]*10;c=t[2]*10;th=t[3];
+    if(R.chance(.5)){var tmp=a;a=b;b=tmp;}
+    exp=tex`Áp dụng định lí côsin trong tam giác $ABC$: $AB^{2}=CA^{2}+CB^{2}-2\cdot CA\cdot CB\cdot\cos ${th}^{\circ}=${a}^{2}+${b}^{2}-2\cdot ${a}\cdot ${b}\cdot\cos ${th}^{\circ}=${c*c}$. Suy ra $AB=${c}$ m.`;
+  }else{
+    a=10*R.int(5,25);b=10*R.int(5,25);th=R.pick([30,45,60,120,135,150]);
+    var v=a*a+b*b-2*a*b*Math.cos(th*rad);x=Math.sqrt(v);c=Math.round(x);
+    if(Math.abs(x-c)>0.4||c===a||c===b)throw new Error('g33a round');
+    exp=tex`Áp dụng định lí côsin trong tam giác $ABC$: $AB^{2}=CA^{2}+CB^{2}-2\cdot CA\cdot CB\cdot\cos ${th}^{\circ}=${a}^{2}+${b}^{2}-2\cdot ${a}\cdot ${b}\cdot\cos ${th}^{\circ}\approx ${N(v)}$. Suy ra $AB\approx ${N(x)}$, làm tròn: $AB\approx ${c}$ m.`;
+  }
+  return {kind:'cos',stem:tex`Hai vị trí $A$ và $B$ nằm ở hai phía của một ${noun} (như hình vẽ) nên không đo trực tiếp được khoảng cách $AB$. Từ vị trí $C$, người ta đo được $CA=${a}$ m, $CB=${b}$ m và $\widehat{ACB}=${th}^{\circ}$. Tính khoảng cách $AB$ (đơn vị: mét${approx?', làm tròn đến hàng đơn vị':''}).`,ans:c,exp:exp,fig:figTri(a,b,th,noun)};
 }
 
 /* Hình tam giác tổng quát từ ba cạnh (a=BC, b=CA, c=AB); lab: nhãn cạnh a,b,c và góc A,B,C */
@@ -657,26 +664,34 @@ function g33e(R){ /* tìm góc khi biết ba cạnh */
   return {stem:stem,ans:th,exp:exp,fig:figSides(b,a,c,{a:'CB = '+b+' m',b:'CA = '+a+' m',c:'AB = '+c+' m',C:'?'},'Tam giác ABC biết ba cạnh, cần tìm góc C')};
 }
 function g33(R){
-  var f=R.pick([g33a,g33b,g33c,g33d,g33e]);
-  return f(R);
+  var fs=[['cos',g33a],['sin',g33b],['cao',g33c],['dt',g33d],['goc',g33e]],f=R.pick(fs);
+  var r=f[1](R);r.kind=f[0];return r;
 }
 
 function g34(R){
   var combos=[['Bắc','Đông'],['Bắc','Tây'],['Nam','Đông'],['Nam','Tây'],['Đông','Bắc'],['Đông','Nam'],['Tây','Bắc'],['Tây','Nam']];
-  var cb=R.pick(combos),tri=R.pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]);
-  var plane=R.chance(.4),k=plane?R.pick([10,20]):1;
-  if(plane&&tri[2]*k>150)k=10;
-  var a=tri[0]*k,b=tri[1]*k,h=tri[2]*k;
-  if(R.chance(.5)){var t=a;a=b;b=t;}
+  var cb=R.pick(combos),approx=R.chance(.55),plane=R.chance(.4),a,b,h,k=1;
+  if(approx){
+    var hi=plane?60:15;
+    a=R.int(plane?20:3,hi);b=R.int(plane?20:3,hi);if(a===b)b+=1;
+    var hh=Math.sqrt(a*a+b*b);h=Math.round(hh*10)/10;
+    if(hh>=99||Math.abs(hh*10-Math.floor(hh*10)-0.5)<0.12||Number.isInteger(h))throw new Error('g34 round');
+  }else{
+    var tri=R.pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]);
+    k=plane?R.pick([10,20]):1;if(plane&&tri[2]*k>150)k=10;
+    a=tri[0]*k;b=tri[1]*k;h=tri[2]*k;
+    if(R.chance(.5)){var t=a;a=b;b=t;}
+  }
+  var unit=approx?'đơn vị: km/h, làm tròn đến hàng phần mười':'đơn vị: km/h';
   var stem,lab;
   if(plane){
-    stem=tex`Một máy bay bay theo hướng ${cb[0]} với vận tốc ${a} km/h so với không khí. Gió thổi theo hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của máy bay so với mặt đất (đơn vị: km/h).`;
+    stem=tex`Một máy bay bay theo hướng ${cb[0]} với vận tốc ${a} km/h so với không khí. Gió thổi theo hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của máy bay so với mặt đất (${unit}).`;
     lab=['Máy bay','Gió','Thực tế'];
   }else{
-    stem=tex`Một chiếc thuyền chạy theo hướng ${cb[0]} với vận tốc ${a} km/h so với dòng nước. Dòng nước chảy về hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của thuyền so với bờ (đơn vị: km/h).`;
+    stem=tex`Một chiếc thuyền chạy theo hướng ${cb[0]} với vận tốc ${a} km/h so với dòng nước. Dòng nước chảy về hướng ${cb[1]} với vận tốc ${b} km/h (như hình vẽ). Tính độ lớn vận tốc thực tế của thuyền so với bờ (${unit}).`;
     lab=['Thuyền','Dòng nước','Thực tế'];
   }
-  var exp=tex`Vận tốc thực tế $\vec{v}=\vec{v_1}+\vec{v_2}$ với $\vec{v_1}\perp\vec{v_2}$ (hướng ${cb[0]} và hướng ${cb[1]}), nên $|\vec{v}|=\sqrt{${a}^{2}+${b}^{2}}=${h}$ km/h.`;
+  var exp=tex`Vận tốc thực tế $\vec{v}=\vec{v_1}+\vec{v_2}$ với $\vec{v_1}\perp\vec{v_2}$ (hướng ${cb[0]} và hướng ${cb[1]}), nên $|\vec{v}|=\sqrt{${a}^{2}+${b}^{2}}=\sqrt{${a*a+b*b}}${approx?tex`\approx ${N(h)}`:'='+h}$ km/h.`;
   return {stem:stem,ans:h,exp:exp,fig:figVel(cb[0],a,cb[1],b,lab)};
 }
 
@@ -737,6 +752,19 @@ function g43(R){
   var rot=function(p){return [-p[1],p[0]];},k=R.int(0,3);
   for(var i=0;i<k;i++){u=rot(u);w=rot(w);}
   if(R.chance(.5)){u=[-u[0],u[1]];w=[-w[0],w[1]];}
+  var approx=R.chance(.5),degA=0;
+  if(approx){
+    var q=0;
+    for(;;){
+      if(++q>400)throw new Error('g43');
+      u=[R.int(-4,4),R.int(-4,4)];w=[R.int(-4,4),R.int(-4,4)];
+      var cr=u[0]*w[1]-u[1]*w[0],dd=u[0]*w[0]+u[1]*w[1];
+      if(!u[0]&&!u[1]||!w[0]&&!w[1]||cr===0||dd===0)continue;
+      var dg=Math.acos(dd/(Math.hypot(u[0],u[1])*Math.hypot(w[0],w[1])))*180/Math.PI;
+      if(Math.abs(dg-Math.round(dg))>0.4||Math.abs(dg-45)<1||Math.abs(dg-135)<1)continue;
+      degA=Math.round(dg);break;
+    }
+  }
   var B=[R.int(-3,3),R.int(-3,3)],A=[B[0]+u[0],B[1]+u[1]],C=[B[0]+w[0],B[1]+w[1]];
   var AB=[B[0]-A[0],B[1]-A[1]],CA=[A[0]-C[0],A[1]-C[1]];
   var co=R.pick([[1,-2],[2,-1],[1,2],[-1,2],[3,-1],[2,1]]),k1=co[0],k2=co[1];
@@ -747,11 +775,14 @@ function g43(R){
   var sq=function(x,y){return sqrtStr(x*x+y*y);};
   var cosS=ang===45?tex`\frac{\sqrt{2}}{2}`:ang===90?'0':tex`-\frac{\sqrt{2}}{2}`;
   var sa=tex`$${V('AB')}=${pt(AB[0],AB[1])}$, $${V('CA')}=${pt(CA[0],CA[1])}$ nên $${comb}=(${k1}\cdot ${par(AB[0])}${sg(k2).replace(/^ /,' ')}\cdot ${par(CA[0])};${k1}\cdot ${par(AB[1])}${sg(k2)}\cdot ${par(CA[1])})=${pt(AM[0],AM[1])}$. Vì $${V('AM')}=${pt(AM[0],AM[1])}$ nên $M=(${A[0]}+${par(AM[0])};${A[1]}+${par(AM[1])})=${pt(M[0],M[1])}$.`;
-  var sb=tex`$${V('BA')}=${pt(BA[0],BA[1])}$, $${V('BC')}=${pt(BC[0],BC[1])}$. $\cos(${V('BA')};${V('BC')})=\frac{${V('BA')}\cdot ${V('BC')}}{|${V('BA')}|\cdot|${V('BC')}|}=\frac{${dot}}{${sq(BA[0],BA[1])}\cdot ${sq(BC[0],BC[1])}}=${cosS}$. Suy ra góc giữa hai vectơ bằng $${ang}^{\circ}$.`;
+  var cosV=dot/(lA*lC);
+  var sb=approx?
+    tex`$${V('BA')}=${pt(BA[0],BA[1])}$, $${V('BC')}=${pt(BC[0],BC[1])}$. $\cos(${V('BA')};${V('BC')})=\frac{${V('BA')}\cdot ${V('BC')}}{|${V('BA')}|\cdot|${V('BC')}|}=\frac{${dot}}{${sq(BA[0],BA[1])}\cdot ${sq(BC[0],BC[1])}}\approx ${N(Math.round(cosV*10000)/10000)}$. Suy ra góc giữa hai vectơ xấp xỉ $${degA}^{\circ}$.`:
+    tex`$${V('BA')}=${pt(BA[0],BA[1])}$, $${V('BC')}=${pt(BC[0],BC[1])}$. $\cos(${V('BA')};${V('BC')})=\frac{${V('BA')}\cdot ${V('BC')}}{|${V('BA')}|\cdot|${V('BC')}|}=\frac{${dot}}{${sq(BA[0],BA[1])}\cdot ${sq(BC[0],BC[1])}}=${cosS}$. Suy ra góc giữa hai vectơ bằng $${ang}^{\circ}$.`;
   return {stem:'<b>Câu 3.</b> (1,25 điểm) '+tex`Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A${pt(A[0],A[1])}$, $B${pt(B[0],B[1])}$, $C${pt(C[0],C[1])}$.`,
     parts:[
       {h:tex`a) Tìm tọa độ điểm $M$ thỏa mãn $${V('AM')}=${comb}$. <i>(0,5 điểm)</i>`,sol:sa},
-      {h:tex`b) Tính số đo góc giữa cặp vectơ $(${V('BA')};${V('BC')})$. <i>(0,75 điểm)</i>`,sol:sb}
+      {h:tex`b) Tính số đo góc giữa cặp vectơ $(${V('BA')};${V('BC')})$${approx?' (làm tròn đến độ)':''}. <i>(0,75 điểm)</i>`,sol:sb}
     ]};
 }
 
@@ -929,7 +960,7 @@ function setSeed(seed,push){
   try{history.replaceState(null,'','?de='+seed);}catch(e){}
   state.attempt=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   away={on:false,since:0,n:0,sec:0};showAway();
-  render();startTimer();sendLog('start',{});
+  render();startTimer();rememberExam(state.exam);sendLog('start',{});
   if(push)window.scrollTo({top:0,behavior:'smooth'});
 }
 function randSeed(){return Math.floor(100000+Math.random()*900000);}
@@ -946,7 +977,7 @@ document.addEventListener('click',function(ev){
   }
 });
 $('#submitBtn').addEventListener('click',grade);
-$('#newBtn').addEventListener('click',function(){setSeed(randSeed(),true);});
+$('#newBtn').addEventListener('click',function(){setSeed(pickFreshSeed(),true);});
 $('#copyBtn').addEventListener('click',function(){
   var b=$('#copyBtn'),url=location.href;
   function done(){var o=b.textContent;b.textContent='Đã sao chép';setTimeout(function(){b.textContent=o;},1500);}
@@ -954,9 +985,34 @@ $('#copyBtn').addEventListener('click',function(){
   else{window.prompt('Sao chép liên kết đề:',url);}
 });
 
-window.HK1={genExam:genExam,RNG:RNG};
+function examKeys(ex){
+  var k=[];
+  ex.p1.forEach(function(q,i){k.push('1.'+i+'|'+q.stem+'|'+q.opts.filter(function(o){return o.ok;})[0].h);});
+  ex.p2.forEach(function(q,i){k.push('2.'+i+'|'+q.stem+'|'+q.stmts.map(function(t){return t.h;}).join('#'));});
+  ex.p3.forEach(function(q,i){k.push('3.'+i+'|'+q.stem);});
+  ex.p4.forEach(function(q,i){k.push('4.'+i+'|'+q.stem+'|'+q.parts.map(function(t){return t.h;}).join('#'));});
+  return k;
+}
+function hashKey(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function readSeen(){try{return JSON.parse(localStorage.getItem('hk1t10_seen')||'[]');}catch(e){return [];}}
+function pickFreshSeed(){
+  var seen={};readSeen().forEach(function(h){seen[h]=1;});
+  var best=randSeed(),bestN=1e9;
+  for(var i=0;i<40;i++){
+    var sd=randSeed(),n=0;
+    examKeys(genExam(sd)).forEach(function(k){if(seen[hashKey(k)])n++;});
+    if(n<bestN){bestN=n;best=sd;}
+    if(n===0)break;
+  }
+  return best;
+}
+function rememberExam(ex){
+  try{var a=readSeen();examKeys(ex).forEach(function(k){a.push(hashKey(k));});
+    localStorage.setItem('hk1t10_seen',JSON.stringify(a.slice(-2000)));}catch(e){}
+}
+window.HK1={genExam:genExam,RNG:RNG,examKeys:examKeys};
 var qs=parseInt(new URLSearchParams(location.search).get('de'),10);
-var startSeed=(isFinite(qs)&&qs>0)?qs:randSeed();
+var startSeed=(isFinite(qs)&&qs>0)?qs:pickFreshSeed();
 loadStudent();showStats();
 $('#gform').addEventListener('submit',function(e){
   e.preventDefault();
@@ -966,7 +1022,7 @@ $('#gform').addEventListener('submit',function(e){
   student={name:n,cls:c};
   try{localStorage.setItem('hk1t10_student',JSON.stringify(student));}catch(x){}
   $('#gate').hidden=true;showWho();
-  if(changed||!state.exam)setSeed(state.exam?randSeed():startSeed,false);
+  if(changed||!state.exam)setSeed(state.exam?pickFreshSeed():startSeed,false);
 });
 $('#chg').addEventListener('click',function(e){e.preventDefault();openGate();});
 openGate();
