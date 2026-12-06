@@ -136,7 +136,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 90px}
 'use strict';
 var tex=String.raw;
 /* >>> Giáo viên dán địa chỉ Web app của Google Apps Script vào đây (xem file HUONG_DAN.md). Để trống = không gửi nhật ký. */
-var LOG_URL='https://script.google.com/macros/s/AKfycbwutQHsHgcMFSvCIYIvZDuFlnPBFU07xo0eGCRSmzq1U-IWpaGuZ5d_SyWSZxZZ4Lkc/exec';
+var LOG_URL='https://script.google.com/macros/library/d/11Iw03HURsb5jcZRmPdVGdKGWLSlSo5bH7-XxcnkRXP09IimEGlsAj7lp/3';
 
 
 /* ============ Ngẫu nhiên có hạt giống ============ */
@@ -663,9 +663,10 @@ function g33e(R){ /* tìm góc khi biết ba cạnh */
   var exp=tex`Theo hệ quả của định lí côsin: $\cos C=\dfrac{CA^{2}+CB^{2}-AB^{2}}{2\cdot CA\cdot CB}=\dfrac{${a}^{2}+${b}^{2}-${c}^{2}}{2\cdot ${a}\cdot ${b}}=${th===60?tex`\dfrac{1}{2}`:tex`-\dfrac{1}{2}`}$. Vậy $\widehat{ACB}=${th}^{\circ}$.`;
   return {stem:stem,ans:th,exp:exp,fig:figSides(b,a,c,{a:'CB = '+b+' m',b:'CA = '+a+' m',c:'AB = '+c+' m',C:'?'},'Tam giác ABC biết ba cạnh, cần tìm góc C')};
 }
+/* Câu 3: bài toán thực tế về vectơ (vận tốc, lực) */
 function g33(R){
-  var fs=[['cos',g33a],['sin',g33b],['cao',g33c],['dt',g33d],['goc',g33e]],f=R.pick(fs);
-  var r=f[1](R);r.kind=f[0];return r;
+  var fs=[['vel',g34a],['vel',g34a],['vel',g34a],['luc',g34e]],f=R.pick(fs);
+  var r=build(f[1],R);r.kind=f[0];return r;
 }
 
 function g34a(R){
@@ -780,8 +781,9 @@ function g34e(R){ /* hợp lực */
   var exp=tex`$|\vec{F}|^{2}=|\vec{F_1}|^{2}+|\vec{F_2}|^{2}+2\vec{F_1}\cdot\vec{F_2}=${F1}^{2}+${F2}^{2}+2\cdot ${F1}\cdot ${F2}\cdot\cos ${th}^{\circ}\approx ${N(x*x)}$. Suy ra $|\vec{F}|\approx ${N(x)}$, làm tròn $|\vec{F}|\approx ${N(r)}$ N.`;
   return {stem:stem,ans:r,exp:exp,fig:figForce(F1,F2,th)};
 }
+/* Câu 4: bài toán thực tế về hệ thức lượng trong tam giác */
 function g34(R){
-  var fs=[['vel',g34a],['nha',g34b],['nha2',g34c],['khicau',g34d],['luc',g34e],['nha',g34b],['vel',g34a]],f=R.pick(fs);
+  var fs=[['cos',g33a],['sin',g33b],['cao',g33c],['dt',g33d],['goc',g33e],['nha',g34b],['nha2',g34c],['khicau',g34d]],f=R.pick(fs);
   var r=build(f[1],R);r.kind4=f[0];return r;
 }
 
