@@ -668,7 +668,7 @@ function g33(R){
   var r=f[1](R);r.kind=f[0];return r;
 }
 
-function g34(R){
+function g34a(R){
   var combos=[['Bắc','Đông'],['Bắc','Tây'],['Nam','Đông'],['Nam','Tây'],['Đông','Bắc'],['Đông','Nam'],['Tây','Bắc'],['Tây','Nam']];
   var cb=R.pick(combos),approx=R.chance(.55),plane=R.chance(.4),a,b,h,k=1;
   if(approx){
@@ -695,6 +695,96 @@ function g34(R){
   return {stem:stem,ans:h,exp:exp,fig:figVel(cb[0],a,cb[1],b,lab)};
 }
 
+/* ---- Hình & bài toán độ cao / lực (Phần III, Câu 4) ---- */
+function Nc(x){return String(x).replace('.',',');}
+var FF='font-family="system-ui,sans-serif"';
+function lbl(x,y,t,an,extra){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(an||'middle')+'" font-size="14" '+(extra||'')+FF+'>'+t+'</text>';}
+function pnt(x,y,name,dx,dy){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="#111"/><text x="'+(x+dx).toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" font-style="italic" font-family="Times New Roman,serif">'+name+'</text>';}
+function ln(x1,y1,x2,y2,c,w,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 4"':'')+'/>';}
+function figObs(d,al,e,noun){
+  var W=520,H=250,gy=210,x0=110,t=Math.tan(al*Math.PI/180),run=Math.min(310,170/t),xT=x0+run,eyeY=gy-18,topY=eyeY-run*t;
+  var s='<svg class="fig" width="500" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Đo chiều cao '+noun+' bằng góc nâng">';
+  s+=ln(10,gy,510,gy,'#8a7a55',2);
+  s+='<rect x="'+(xT-14).toFixed(1)+'" y="'+topY.toFixed(1)+'" width="28" height="'+(gy-topY).toFixed(1)+'" fill="#dfe6ef" stroke="#555" stroke-width="1.6"/>';
+  s+=ln(x0,gy,x0,eyeY,'#222',3)+'<circle cx="'+x0+'" cy="'+(eyeY-6)+'" r="6" fill="none" stroke="#222" stroke-width="2"/>';
+  s+=ln(x0,eyeY-6,xT-14,topY,'#1f6fd1',1.6,true)+ln(x0,eyeY-6,xT-14,eyeY-6,'#999',1.2,true);
+  s+=lbl(x0+46,eyeY-12,al+'°','middle')+lbl(x0-8,eyeY+12,'mắt: '+Nc(e)+' m','end')+lbl((x0+xT)/2,gy+26,'d = '+d+' m')+lbl(xT+20,(gy+topY)/2,'H = ?','start','font-weight="700" fill="#1f5fbf" ');
+  return s+'</svg>';
+}
+function figTwoB(d,al,be){
+  var W=520,H=270,gy=235,ta=Math.tan(al*Math.PI/180),tb=Math.tan(be*Math.PI/180),hA=d*tb,hC=d*(ta+tb),sc=Math.min(300/d,200/hC),x0=80,xR=x0+d*sc,yA=gy-hA*sc,yC=gy-hC*sc;
+  var s='<svg class="fig" width="500" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Hai tòa nhà đối diện">';
+  s+=ln(10,gy,510,gy,'#8a7a55',2);
+  s+='<rect x="'+(x0-50)+'" y="'+yA.toFixed(1)+'" width="50" height="'+(gy-yA).toFixed(1)+'" fill="#e6ebf2" stroke="#555" stroke-width="1.6"/>';
+  s+='<rect x="'+xR.toFixed(1)+'" y="'+yC.toFixed(1)+'" width="50" height="'+(gy-yC).toFixed(1)+'" fill="#dfe6ef" stroke="#555" stroke-width="1.6"/>';
+  s+=ln(x0,yA,xR,yC,'#1f6fd1',1.6,true)+ln(x0,yA,xR,gy,'#1f6fd1',1.6,true)+ln(x0,yA,xR,yA,'#999',1.2,true);
+  s+=pnt(x0,yA,'A',-14,-8)+pnt(xR,yC,'C',-14,-8)+pnt(xR,gy,'B',-14,22);
+  s+=lbl(x0+60,yA-8,al+'°')+lbl(x0+60,yA+26,be+'°')+lbl((x0+xR)/2,gy+22,'d = '+d+' m')+lbl(xR+58,(gy+yC)/2,'BC = ?','start','font-weight="700" fill="#1f5fbf" ');
+  return s+'</svg>';
+}
+function figBalloon(d,al,be){
+  var D=Math.PI/180,h=d/(1/Math.tan(al*D)+1/Math.tan(be*D)),xa=h/Math.tan(al*D),sc=Math.min(380/d,170/h),x0=60,gy=225;
+  var A=[x0,gy],B=[x0+d*sc,gy],Hp=[x0+xa*sc,gy],C=[Hp[0],gy-h*sc];
+  var s='<svg class="fig" width="500" viewBox="0 0 520 285" role="img" aria-label="Khinh khí cầu quan sát từ hai vị trí">';
+  s+=ln(10,gy,510,gy,'#8a7a55',2)+ln(C[0],C[1],Hp[0],gy,'#999',1.3,true)+ln(A[0],gy,C[0],C[1],'#1f6fd1',1.6,true)+ln(B[0],gy,C[0],C[1],'#1f6fd1',1.6,true);
+  s+='<ellipse cx="'+C[0].toFixed(1)+'" cy="'+(C[1]-16).toFixed(1)+'" rx="15" ry="18" fill="#f4c7a8" stroke="#b0451a" stroke-width="1.5"/>';
+  s+=pnt(A[0],gy,'A',0,24)+pnt(B[0],gy,'B',0,24)+pnt(C[0],C[1],'C',16,6)+pnt(Hp[0],gy,'H',0,24);
+  s+=lbl(A[0]+44,gy-6,al+'°')+lbl(B[0]-44,gy-6,be+'°')+lbl((A[0]+B[0])/2,gy+40,'AB = '+d+' m')+lbl(Hp[0]-8,(gy+C[1])/2,'CH = ?','end','font-weight="700" fill="#1f5fbf" ');
+  return s+'</svg>';
+}
+function figForce(F1,F2,th){
+  var D=Math.PI/180,p1=[Math.cos(th*D/2),-Math.sin(th*D/2)],p2=[Math.cos(th*D/2),Math.sin(th*D/2)];
+  var rx=F1*p1[0]+F2*p2[0],ry=F1*p1[1]+F2*p2[1],R=Math.hypot(rx,ry),sc=Math.min(300/Math.max(rx,1),115/Math.max(Math.abs(F1*p1[1]),Math.abs(F2*p2[1]),1)),O=[70,155];
+  var T1=[O[0]+F1*p1[0]*sc,O[1]+F1*p1[1]*sc],T2=[O[0]+F2*p2[0]*sc,O[1]+F2*p2[1]*sc],TR=[O[0]+rx*sc,O[1]+ry*sc];
+  var s='<svg class="fig" width="500" viewBox="0 0 520 310" role="img" aria-label="Hai lực cùng tác dụng lên một vật">';
+  s+='<defs><marker id="fa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fd1"/></marker><marker id="fa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8622a"/></marker></defs>';
+  s+=ln(T1[0],T1[1],TR[0],TR[1],'#aaa',1.2,true)+ln(T2[0],T2[1],TR[0],TR[1],'#aaa',1.2,true);
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+T1[0].toFixed(1)+'" y2="'+T1[1].toFixed(1)+'" stroke="#1f6fd1" stroke-width="2.6" marker-end="url(#fa1)"/>';
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+T2[0].toFixed(1)+'" y2="'+T2[1].toFixed(1)+'" stroke="#1f6fd1" stroke-width="2.6" marker-end="url(#fa1)"/>';
+  s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+TR[0].toFixed(1)+'" y2="'+TR[1].toFixed(1)+'" stroke="#e8622a" stroke-width="2.6" marker-end="url(#fa2)"/>';
+  s+=pnt(O[0],O[1],'O',-14,6)+lbl(T1[0]+8,T1[1]-6,'F₁ = '+F1+' N','start')+lbl(T2[0]+8,T2[1]+18,'F₂ = '+F2+' N','start')+lbl(TR[0]+10,TR[1]+5,'F = ?','start','font-weight="700" fill="#b0451a" ')+lbl(O[0]+60,O[1]+5,'θ = '+th+'°','start');
+  return s+'</svg>';
+}
+function rnd1(x,mode){return mode==='dec'?Math.round(x*10)/10:Math.round(x);}
+function okRound(x,mode){var y=mode==='dec'?x*10:x;return Math.abs(y-Math.round(y))<=0.4&&(mode!=='dec'||x<99);}
+function g34b(R){ /* một góc nâng + chiều cao mắt */
+  var noun=R.pick(['tòa nhà','ngọn tháp','cột cờ','ngọn hải đăng']),d=R.pick([20,25,30,35,40,45,50,60,70,80]),al=R.int(25,65),e=R.pick([1.5,1.6,1.7]);
+  var x=d*Math.tan(al*Math.PI/180),h=x+e,r=Math.round(h);if(Math.abs(h-r)>0.4)throw new Error('g34b');
+  var stem=tex`Một học sinh có chiều cao tính đến mắt là ${Nc(e)} m đứng cách chân ${noun} một khoảng $d=${d}$ m và nhìn thấy đỉnh ${noun} dưới góc nâng $${al}^{\circ}$ so với phương nằm ngang (như hình vẽ). Tính chiều cao $H$ của ${noun} (đơn vị: mét, làm tròn đến hàng đơn vị).`;
+  var exp=tex`Phần ${noun} cao hơn mắt người quan sát: $d\cdot\tan ${al}^{\circ}=${d}\cdot\tan ${al}^{\circ}\approx ${N(x)}$ m. Chiều cao ${noun}: $H\approx ${N(x)}+${N(e)}\approx ${N(h)}$, làm tròn $H\approx ${r}$ m.`;
+  return {stem:stem,ans:r,exp:exp,fig:figObs(d,al,e,noun)};
+}
+function g34c(R){ /* hai tòa nhà đối diện: góc nâng + góc hạ */
+  var al=R.int(20,60),be=R.int(15,55),d=R.pick([20,25,30,35,40,45,50,60,70,80]),D=Math.PI/180;
+  var ta=d*Math.tan(al*D),tb=d*Math.tan(be*D),h=ta+tb,r=Math.round(h);if(Math.abs(h-r)>0.4||h>400)throw new Error('g34c');
+  var stem=tex`Từ đỉnh $A$ của một tòa nhà, người ta nhìn thấy đỉnh $C$ và chân $B$ của tòa nhà cao hơn ở phía đối diện lần lượt dưới góc nâng $${al}^{\circ}$ và góc hạ $${be}^{\circ}$ (như hình vẽ). Biết khoảng cách giữa hai tòa nhà là ${d} m. Tính chiều cao $BC$ của tòa nhà cao hơn (đơn vị: mét, làm tròn đến hàng đơn vị).`;
+  var exp=tex`Kẻ đường nằm ngang qua $A$ cắt $BC$ tại $K$, khi đó $AK=${d}$ m. Trong tam giác vuông $AKC$: $CK=AK\cdot\tan ${al}^{\circ}\approx ${N(ta)}$. Trong tam giác vuông $AKB$: $KB=AK\cdot\tan ${be}^{\circ}\approx ${N(tb)}$. Vậy $BC=CK+KB\approx ${N(h)}$, làm tròn $BC\approx ${r}$ m.`;
+  return {stem:stem,ans:r,exp:exp,fig:figTwoB(d,al,be)};
+}
+function g34d(R){ /* khinh khí cầu quan sát từ hai điểm */
+  var al=R.int(30,70),be=R.int(30,70),d=R.pick([40,50,60,80,100,120,150,200]),D=Math.PI/180;
+  var h=d/(1/Math.tan(al*D)+1/Math.tan(be*D)),mode=R.chance(.5)?'dec':'int';
+  if(!okRound(h,mode)||al===be)throw new Error('g34d');
+  var thing=R.pick(['khinh khí cầu','máy bay không người lái (drone)']),r=rnd1(h,mode),rs=mode==='dec'?'hàng phần mười':'hàng đơn vị';
+  var stem=tex`Hai người đứng tại hai vị trí $A$, $B$ trên mặt đất cách nhau $${d}$ m cùng quan sát một ${thing} $C$ nằm giữa hai người trong cùng một mặt phẳng thẳng đứng với $A$, $B$. Góc nâng nhìn từ $A$ là $${al}^{\circ}$ và từ $B$ là $${be}^{\circ}$ (như hình vẽ). Tính độ cao $CH$ của ${thing} so với mặt đất (đơn vị: mét, làm tròn đến ${rs}).`;
+  var exp=tex`Gọi $H$ là chân đường cao hạ từ $C$ xuống $AB$ và $CH=h$. Ta có $AH=h\cot ${al}^{\circ}$, $BH=h\cot ${be}^{\circ}$. Do đó $AB=h(\cot ${al}^{\circ}+\cot ${be}^{\circ})$, suy ra $h=\dfrac{${d}}{\cot ${al}^{\circ}+\cot ${be}^{\circ}}\approx ${N(h)}$, làm tròn $h\approx ${N(r)}$ m.`;
+  return {stem:stem,ans:r,exp:exp,fig:figBalloon(d,al,be)};
+}
+function g34e(R){ /* hợp lực */
+  var F1=R.pick([10,15,20,25,30,40,50]),F2=R.pick([10,15,20,25,30,40,50]),th=R.pick([30,45,60,90,120]),D=Math.PI/180;
+  var x=Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(th*D)),mode=R.chance(.5)?'dec':'int';
+  if(!okRound(x,mode)||Number.isInteger(x))throw new Error('g34e');
+  var r=rnd1(x,mode),rs=mode==='dec'?'hàng phần mười':'hàng đơn vị';
+  var obj=R.pick(['một chiếc xe','một khối gỗ','một con tàu']);
+  var stem=tex`Hai lực $\vec{F_1}$, $\vec{F_2}$ cùng tác dụng lên ${obj} tại điểm $O$ có độ lớn lần lượt là ${F1} N và ${F2} N, góc giữa hai lực bằng $${th}^{\circ}$ (như hình vẽ). Tính độ lớn của hợp lực $\vec{F}=\vec{F_1}+\vec{F_2}$ (đơn vị: Niutơn, làm tròn đến ${rs}).`;
+  var exp=tex`$|\vec{F}|^{2}=|\vec{F_1}|^{2}+|\vec{F_2}|^{2}+2\vec{F_1}\cdot\vec{F_2}=${F1}^{2}+${F2}^{2}+2\cdot ${F1}\cdot ${F2}\cdot\cos ${th}^{\circ}\approx ${N(x*x)}$. Suy ra $|\vec{F}|\approx ${N(x)}$, làm tròn $|\vec{F}|\approx ${N(r)}$ N.`;
+  return {stem:stem,ans:r,exp:exp,fig:figForce(F1,F2,th)};
+}
+function g34(R){
+  var fs=[['vel',g34a],['nha',g34b],['nha2',g34c],['khicau',g34d],['luc',g34e],['nha',g34b],['vel',g34a]],f=R.pick(fs);
+  var r=build(f[1],R);r.kind4=f[0];return r;
+}
+
 /* ============ PHẦN 4: Tự luận ============ */
 function ineqSet(op,aPos,L,Rr){
   var eff=op,flip={le:'ge',lt:'gt',ge:'le',gt:'lt'};
@@ -717,34 +807,76 @@ function g41(R){
   var ops=[{k:'le',s:'\\le'},{k:'lt',s:'\\lt'},{k:'ge',s:'\\ge'},{k:'gt',s:'\\gt'}],op=R.pick(ops);
   var set=ineqSet(op.k,cf[0]>0,String(r1),r2s);
   var sa=tex`Tam thức $${P1}$ có hai nghiệm $x=${r1}$ và $x=${r2s}$, hệ số $a=${cf[0]}$ ${cf[0]>0?tex`$\gt 0$`:tex`$\lt 0$`}. Xét dấu tam thức, ta được tập nghiệm $S=${set}$.`;
-  /* b) */
-  var h=R.pick([0,1,2,-1]),sv=h+R.int(1,4),tv=h-R.int(1,4);
-  var fb=poly([[2,'x^{2}'],[-(2*h+sv+tv),'x'],[h*h+sv*tv,'']]);
-  var fs=2*sv*sv-(2*h+sv+tv)*sv+h*h+sv*tv;
-  var sb=tex`Điều kiện: $${lin('x',-h)}\ge 0\Leftrightarrow x\ge ${h}$. Bình phương hai vế: $${fb}=(${lin('x',-h)})^{2}\Leftrightarrow ${poly([[1,'x^{2}'],[-(sv+tv),'x'],[sv*tv,'']])}=0\Leftrightarrow x=${sv}$ hoặc $x=${tv}$. Loại $x=${tv}$ vì không thỏa $x\ge ${h}$. Thử lại $x=${sv}$: $\sqrt{${fs}}=${sv-h}=${lin('x',-h).replace('x',sv)}$ (đúng). Vậy phương trình có nghiệm duy nhất $x=${sv}$.`;
+  /* b) căn thức: 1 nghiệm / 2 nghiệm / vô nghiệm */
+  var h=R.pick([0,1,2,-1]),mode=R.pick(['one','one','two','two','none','delta']),pp,qq,s1,t1;
+  if(mode==='one'){s1=h+R.int(1,4);t1=h-R.int(1,4);}
+  else if(mode==='two'){t1=h+R.int(0,2);s1=t1+R.int(1,3);}
+  else if(mode==='none'){s1=h-R.int(1,4);t1=s1-R.int(1,3);}
+  if(mode==='delta'){pp=R.int(-5,5);qq=Math.floor(pp*pp/4)+R.int(1,4);}else{pp=-(s1+t1);qq=s1*t1;}
+  var Bb=pp-2*h,Cc=qq+h*h,fb=poly([[2,'x^{2}'],[Bb,'x'],[Cc,'']]);
+  var quad=poly([[1,'x^{2}'],[pp,'x'],[qq,'']]);
+  var dis=pp*pp-4*qq,lo=Math.min(s1,t1),hi=Math.max(s1,t1);
+  var head=tex`Điều kiện: $${lin('x',-h)}\ge 0\Leftrightarrow x\ge ${h}$. Bình phương hai vế: $${fb}=(${lin('x',-h)})^{2}\Leftrightarrow ${quad}=0$ (*). `;
+  var tail;
+  if(mode==='one')tail=tex`Giải (*) được $x=${s1}$ hoặc $x=${t1}$. Đối chiếu điều kiện $x\ge ${h}$: loại $x=${t1}$, nhận $x=${s1}$. Vậy phương trình có nghiệm duy nhất $x=${s1}$.`;
+  else if(mode==='two')tail=tex`Giải (*) được $x=${lo}$ hoặc $x=${hi}$. Cả hai giá trị đều thỏa điều kiện $x\ge ${h}$. Vậy phương trình có hai nghiệm $x=${lo}$ và $x=${hi}$.`;
+  else if(mode==='none')tail=tex`Giải (*) được $x=${lo}$ hoặc $x=${hi}$. Cả hai giá trị đều không thỏa điều kiện $x\ge ${h}$ (vì ${hi}<${h}$). Vậy phương trình vô nghiệm.`;
+  else tail=tex`Phương trình (*) có $\Delta=${par(pp)}^{2}-4\cdot ${par(qq)}=${dis}\lt 0$ nên vô nghiệm. Vậy phương trình đã cho vô nghiệm.`;
+  var sb=head+tail;
   return {
     stem:'<b>Câu 1.</b> (1,25 điểm)',
     parts:[
       {h:tex`a) Giải bất phương trình $${P1}${op.s}0$. <i>(0,75 điểm)</i>`,sol:sa},
-      {h:tex`b) Giải phương trình $\sqrt{${fb}}=${lin('x',-h)}$. <i>(0,5 điểm)</i>`,sol:sb}
+      {h:tex`b) Giải phương trình $\sqrt{${fb}}=${lin('x',-h)}$ (nếu phương trình vô nghiệm, hãy nêu rõ). <i>(0,5 điểm)</i>`,sol:sb}
     ]};
 }
 
 function g42(R){
-  var L=R.shuffle(['A','B','C','D','E','F','M','N','P','Q']).slice(0,4),a=L[0],b=L[1],c=L[2],d=L[3];
+  var VP=R.shuffle(['A','B','C','D','E','F','H','K','P','Q','X','Y','Z']),DP=R.shuffle(['M','N','I','J','S','T','U']);
+  var rnd=function(){return [R.int(-6,6),R.int(-6,6)];},add=function(a,b){return [a[0]+b[0],a[1]+b[1]];};
+  var mid=function(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2];};
+  var ex=function(c){for(var d=1;d<=4;d++){if(Math.abs(c*d-Math.round(c*d))<1e-9)return [Math.round(c*d),d];}throw new Error('coef');};
+  function ct(c,first){var f=ex(c),n=f[0],d=f[1],a=Math.abs(n),body=d===1?(a===1?'':String(a)):tex`\frac{${a}}{${d}}`;return first?((n<0?'-':'')+body):((n<0?' - ':' + ')+body);}
+  function side(ts){var o='';ts.forEach(function(t,i){if(t[0]===0)return;o+=ct(t[0],o==='')+V(t[1]);});return o||tex`\vec{0}`;}
+  function val(ts,P){var x=0,y=0;ts.forEach(function(t){var a=P[t[1][0]],b=P[t[1][1]];x+=t[0]*(b[0]-a[0]);y+=t[0]*(b[1]-a[1]);});return [x,y];}
   var v=function(x,y){return V(x+y);};
+  var a=VP[0],b=VP[1],c=VP[2],d=VP[3],m=DP[0],n=DP[1],i3=DP[2];
   var T=[
-    {claim:tex`${v(a,b)}+${v(c,d)}=${v(a,d)}+${v(c,b)}`,
-     sol:tex`Ta có $${v(a,b)}+${v(c,d)}=(${v(a,d)}+${v(d,b)})+(${v(c,b)}+${v(b,d)})=${v(a,d)}+${v(c,b)}+(${v(d,b)}+${v(b,d)})=${v(a,d)}+${v(c,b)}$ (vì $${v(d,b)}+${v(b,d)}=\vec{0}$). Đẳng thức được chứng minh.`},
-    {claim:tex`${v(a,c)}+${v(b,d)}=${v(a,d)}+${v(b,c)}`,
-     sol:tex`Ta có $${v(a,c)}+${v(b,d)}=(${v(a,d)}+${v(d,c)})+(${v(b,c)}+${v(c,d)})=${v(a,d)}+${v(b,c)}+(${v(d,c)}+${v(c,d)})=${v(a,d)}+${v(b,c)}$ (vì $${v(d,c)}+${v(c,d)}=\vec{0}$). Đẳng thức được chứng minh.`},
-    {claim:tex`${v(a,b)}-${v(c,d)}=${v(a,c)}-${v(b,d)}`,
-     sol:tex`Ta có $${v(a,b)}-${v(c,d)}=${v(a,c)}-${v(b,d)}\Leftrightarrow ${v(a,b)}+${v(b,d)}=${v(a,c)}+${v(c,d)}\Leftrightarrow ${v(a,d)}=${v(a,d)}$ (luôn đúng, theo quy tắc ba điểm). Đẳng thức được chứng minh.`},
-    {claim:tex`${v(a,d)}-${v(a,c)}=${v(b,d)}-${v(b,c)}`,
-     sol:tex`Theo quy tắc hiệu: $${v(a,d)}-${v(a,c)}=${v(c,d)}$ và $${v(b,d)}-${v(b,c)}=${v(c,d)}$. Hai vế cùng bằng $${v(c,d)}$ nên đẳng thức được chứng minh.`}
+   function(){var o='O',P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=[P[a][0]+P[c][0]-P[b][0],P[a][1]+P[c][1]-P[b][1]];P[o]=mid(P[a],P[c]);P[m]=rnd();
+    return {P:P,intro:tex`Cho hình bình hành $${a}${b}${c}${d}$ có tâm $O$ và $${m}$ là điểm bất kì.`,L:[[1,m+a],[1,m+b],[1,m+c],[1,m+d]],Rr:[[4,m+o]],
+     sol:tex`Vì $O$ là trung điểm của $${a}${c}$ nên $${v(m,a)}+${v(m,c)}=2${v(m,o)}$. Vì $O$ cũng là trung điểm của $${b}${d}$ nên $${v(m,b)}+${v(m,d)}=2${v(m,o)}$. Cộng vế theo vế ta được $${v(m,a)}+${v(m,b)}+${v(m,c)}+${v(m,d)}=4${v(m,o)}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[m]=mid(P[b],P[c]);P[n]=mid(P[c],P[a]);P[i3]=mid(P[a],P[b]);
+    return {P:P,intro:tex`Cho tam giác $${a}${b}${c}$. Gọi $${m}$, $${n}$, $${i3}$ lần lượt là trung điểm của $${b}${c}$, $${c}${a}$, $${a}${b}$.`,L:[[1,a+m],[1,b+n],[1,c+i3]],Rr:[[0,a+a]],
+     sol:tex`Vì $${m}$ là trung điểm $${b}${c}$ nên $${v(a,m)}=\frac{1}{2}(${v(a,b)}+${v(a,c)})$. Tương tự $${v(b,n)}=\frac{1}{2}(${v(b,c)}+${v(b,a)})$ và $${v(c,i3)}=\frac{1}{2}(${v(c,a)}+${v(c,b)})$. Cộng ba đẳng thức: $${v(a,m)}+${v(b,n)}+${v(c,i3)}=\frac{1}{2}[(${v(a,b)}+${v(b,a)})+(${v(a,c)}+${v(c,a)})+(${v(b,c)}+${v(c,b)})]=\vec{0}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=rnd();P[m]=mid(P[a],P[b]);P[n]=mid(P[c],P[d]);
+    return {P:P,intro:tex`Cho tứ giác $${a}${b}${c}${d}$. Gọi $${m}$, $${n}$ lần lượt là trung điểm của $${a}${b}$ và $${c}${d}$.`,L:[[2,m+n]],Rr:[[1,a+d],[1,b+c]],
+     sol:tex`Ta có $${v(m,n)}=${v(m,a)}+${v(a,d)}+${v(d,n)}$ và $${v(m,n)}=${v(m,b)}+${v(b,c)}+${v(c,n)}$. Cộng vế theo vế: $2${v(m,n)}=(${v(m,a)}+${v(m,b)})+(${v(a,d)}+${v(b,c)})+(${v(d,n)}+${v(c,n)})$. Vì $${m}$ là trung điểm $${a}${b}$ nên $${v(m,a)}+${v(m,b)}=\vec{0}$; vì $${n}$ là trung điểm $${c}${d}$ nên $${v(d,n)}+${v(c,n)}=\vec{0}$. Do đó $2${v(m,n)}=${v(a,d)}+${v(b,c)}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=rnd();P[m]=mid(P[a],P[c]);P[n]=mid(P[b],P[d]);
+    return {P:P,intro:tex`Cho tứ giác $${a}${b}${c}${d}$. Gọi $${m}$, $${n}$ lần lượt là trung điểm của hai đường chéo $${a}${c}$ và $${b}${d}$.`,L:[[1,a+b],[1,c+d]],Rr:[[2,m+n]],
+     sol:tex`Ta có $${v(m,n)}=${v(m,a)}+${v(a,b)}+${v(b,n)}$ và $${v(m,n)}=${v(m,c)}+${v(c,d)}+${v(d,n)}$. Cộng vế theo vế: $2${v(m,n)}=(${v(m,a)}+${v(m,c)})+(${v(a,b)}+${v(c,d)})+(${v(b,n)}+${v(d,n)})$. Vì $${m}$ là trung điểm $${a}${c}$ nên $${v(m,a)}+${v(m,c)}=\vec{0}$; vì $${n}$ là trung điểm $${b}${d}$ nên $${v(b,n)}+${v(d,n)}=\vec{0}$. Vậy $${v(a,b)}+${v(c,d)}=2${v(m,n)}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P.G=[(P[a][0]+P[b][0]+P[c][0])/3,(P[a][1]+P[b][1]+P[c][1])/3];P[m]=rnd();
+    return {P:P,intro:tex`Cho tam giác $${a}${b}${c}$ có trọng tâm $G$ và $${m}$ là điểm bất kì.`,L:[[1,m+a],[1,m+b],[1,m+c]],Rr:[[3,m+'G']],
+     sol:tex`Ta có $${v(m,a)}=${v(m,'G')}+${v('G',a)}$, $${v(m,b)}=${v(m,'G')}+${v('G',b)}$, $${v(m,c)}=${v(m,'G')}+${v('G',c)}$. Cộng vế theo vế: $${v(m,a)}+${v(m,b)}+${v(m,c)}=3${v(m,'G')}+(${v('G',a)}+${v('G',b)}+${v('G',c)})$. Vì $G$ là trọng tâm nên $${v('G',a)}+${v('G',b)}+${v('G',c)}=\vec{0}$. Vậy $${v(m,a)}+${v(m,b)}+${v(m,c)}=3${v(m,'G')}$.`};},
+   function(){var k=R.pick([2,3,4,-2,-3]),P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();
+    P[m]=[(P[b][0]-k*P[c][0])/(1-k),(P[b][1]-k*P[c][1])/(1-k)];
+    return {P:P,intro:tex`Cho tam giác $${a}${b}${c}$ và điểm $${m}$ thỏa mãn $${v(m,b)}=${k<0?'-'+(-k===1?'':-k):k}${v(m,c)}$.`,L:[[1,a+m]],Rr:[[1/(1-k),a+b],[-k/(1-k),a+c]],
+     sol:tex`Từ $${v(m,b)}=${k<0?'-'+(-k):k}${v(m,c)}$ và $${v(m,b)}=${v(a,b)}-${v(a,m)}$, $${v(m,c)}=${v(a,c)}-${v(a,m)}$ ta có $${v(a,b)}-${v(a,m)}=${k<0?'-'+(-k):k}(${v(a,c)}-${v(a,m)})$. Suy ra $${1-k===1?'':par(1-k)}${v(a,m)}=${v(a,b)}-${k<0?'(-'+(-k)+')':k}${v(a,c)}$, tức là $${v(a,m)}=${side([[1/(1-k),a+b],[-k/(1-k),a+c]])}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=[P[a][0]+P[c][0]-P[b][0],P[a][1]+P[c][1]-P[b][1]];P[m]=mid(P[b],P[c]);
+    return {P:P,intro:tex`Cho hình bình hành $${a}${b}${c}${d}$. Gọi $${m}$ là trung điểm của $${b}${c}$.`,L:[[1,a+m]],Rr:[[1,a+b],[0.5,a+d]],
+     sol:tex`Ta có $${v(a,m)}=${v(a,b)}+${v(b,m)}=${v(a,b)}+\frac{1}{2}${v(b,c)}$. Vì $${a}${b}${c}${d}$ là hình bình hành nên $${v(b,c)}=${v(a,d)}$. Vậy $${v(a,m)}=${v(a,b)}+\frac{1}{2}${v(a,d)}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=[P[a][0]+P[c][0]-P[b][0],P[a][1]+P[c][1]-P[b][1]];P[m]=mid(P[c],P[d]);
+    return {P:P,intro:tex`Cho hình bình hành $${a}${b}${c}${d}$. Gọi $${m}$ là trung điểm của $${c}${d}$.`,L:[[1,b+m]],Rr:[[1,a+d],[-0.5,a+b]],
+     sol:tex`Ta có $${v(b,m)}=${v(b,c)}+${v(c,m)}=${v(b,c)}+\frac{1}{2}${v(c,d)}$. Vì $${a}${b}${c}${d}$ là hình bình hành nên $${v(b,c)}=${v(a,d)}$ và $${v(c,d)}=${v(b,a)}=-${v(a,b)}$. Vậy $${v(b,m)}=${v(a,d)}-\frac{1}{2}${v(a,b)}$.`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[d]=[P[a][0]+P[c][0]-P[b][0],P[a][1]+P[c][1]-P[b][1]];P[m]=mid(P[b],P[c]);P[n]=mid(P[c],P[d]);
+    return {P:P,intro:tex`Cho hình bình hành $${a}${b}${c}${d}$. Gọi $${m}$, $${n}$ lần lượt là trung điểm của $${b}${c}$ và $${c}${d}$.`,L:[[1,a+m],[1,a+n]],Rr:[[1.5,a+c]],
+     sol:tex`Ta có $${v(a,m)}=${v(a,b)}+\frac{1}{2}${v(b,c)}=${v(a,b)}+\frac{1}{2}${v(a,d)}$ và $${v(a,n)}=${v(a,d)}+\frac{1}{2}${v(d,c)}=${v(a,d)}+\frac{1}{2}${v(a,b)}$. Cộng vế theo vế: $${v(a,m)}+${v(a,n)}=\frac{3}{2}(${v(a,b)}+${v(a,d)})=\frac{3}{2}${v(a,c)}$ (quy tắc hình bình hành).`};},
+   function(){var P={};P[a]=rnd();P[b]=rnd();P[c]=rnd();P[m]=mid(P[a],P[b]);P[n]=[P[a][0]+2*(P[c][0]-P[a][0])/3,P[a][1]+2*(P[c][1]-P[a][1])/3];
+    return {P:P,intro:tex`Cho tam giác $${a}${b}${c}$. Gọi $${m}$ là trung điểm của $${a}${b}$ và $${n}$ là điểm thuộc cạnh $${a}${c}$ sao cho $${a}${n}=2${n}${c}$.`,L:[[1,m+n]],Rr:[[2/3,a+c],[-0.5,a+b]],
+     sol:tex`Vì $${n}$ thuộc đoạn $${a}${c}$ và $${a}${n}=2${n}${c}$ nên $${v(a,n)}=\frac{2}{3}${v(a,c)}$. Vì $${m}$ là trung điểm $${a}${b}$ nên $${v(a,m)}=\frac{1}{2}${v(a,b)}$. Do đó $${v(m,n)}=${v(a,n)}-${v(a,m)}=\frac{2}{3}${v(a,c)}-\frac{1}{2}${v(a,b)}$.`};}
   ];
-  var t=R.pick(T);
-  return {stem:'<b>Câu 2.</b> (0,5 điểm)',parts:[{h:tex`Cho bốn điểm $${a}$, $${b}$, $${c}$, $${d}$ bất kì. Chứng minh rằng $${t.claim}$.`,sol:t.sol}]};
+  var t=R.pick(T)(),lv=val(t.L,t.P),rv=val(t.Rr,t.P);
+  if(Math.abs(lv[0]-rv[0])>1e-9||Math.abs(lv[1]-rv[1])>1e-9)throw new Error('g42 identity');
+  return {stem:'<b>Câu 2.</b> (0,5 điểm)',parts:[{h:t.intro+tex` Chứng minh rằng $${side(t.L)}=${side(t.Rr)}$.`,sol:t.sol}]};
 }
 
 function g43(R){
